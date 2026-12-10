@@ -1,0 +1,2339 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEN O‘ZBEGIM — Mening G‘ururim, Mening Vatanim!</title>
+    <meta name="description" content="O‘zbekistonning boy tarixi, buyuk ajdodlari, milliy qadriyatlari, tabiati, turizmi, taomlari, san'ati va zamonaviy yutuqlarini namoyish etuvchi interaktiv platforma.">
+    <meta name="keywords" content="O'zbekiston, Men O'zbegim, Samarqand, Buxoro, Xiva, Toshkent, Amir Temur, Alisher Navoiy, Milliy taomlar, Turizm">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: ['selector', '[data-theme="dark"]'],
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Cinzel', 'serif']
+                    },
+                    colors: {
+                        uzBlue: '#0099B5',
+                        uzGreen: '#1EB53A',
+                        uzRed: '#CE1126',
+                        uzGold: '#D4AF37'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --uz-blue: #0099B5;
+            --uz-green: #1EB53A;
+            --uz-red: #CE1126;
+            --uz-gold: #D4AF37;
+            --uz-gold-light: #F3D066;
+
+            --bg-primary: #07111A;
+            --bg-secondary: #0D1E2E;
+            --bg-card: rgba(16, 35, 52, 0.76);
+            --text-primary: #F4F8FB;
+            --text-secondary: #B1C5D4;
+            --border-glass: rgba(255, 255, 255, 0.13);
+            --nav-bg: rgba(7, 17, 26, 0.88);
+            --shadow-card: 0 16px 38px rgba(0, 0, 0, 0.42);
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #F4F8FB;
+            --bg-secondary: #E7F0F6;
+            --bg-card: rgba(255, 255, 255, 0.86);
+            --text-primary: #0D2133;
+            --text-secondary: #486277;
+            --border-glass: rgba(0, 153, 181, 0.22);
+            --nav-bg: rgba(255, 255, 255, 0.92);
+            --shadow-card: 0 12px 28px rgba(13, 33, 51, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.65;
+            overflow-x: hidden;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Cinzel', serif;
+        }
+
+        .flag-ribbon {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 6px;
+        }
+        .flag-ribbon .f-blue { height: 2px; background: var(--uz-blue); }
+        .flag-ribbon .f-red { height: 0.5px; background: var(--uz-red); }
+        .flag-ribbon .f-white { height: 1px; background: #ffffff; }
+        .flag-ribbon .f-green { height: 2px; background: var(--uz-green); }
+
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+
+        .section-alt {
+            background-color: var(--bg-secondary);
+        }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            inset: 0;
+            background: #050D15;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .uz-spinner {
+            position: relative;
+            width: 88px;
+            height: 88px;
+            margin: 0 auto 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .uz-spinner .ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 3px solid transparent;
+        }
+        .uz-spinner .ring-1 {
+            inset: 0;
+            border-top-color: var(--uz-blue);
+            animation: spinCW 1.4s linear infinite;
+        }
+        .uz-spinner .ring-2 {
+            inset: 10px;
+            border-right-color: #ffffff;
+            animation: spinCCW 1.1s linear infinite;
+        }
+        .uz-spinner .ring-3 {
+            inset: 20px;
+            border-bottom-color: var(--uz-green);
+            animation: spinCW 0.9s linear infinite;
+        }
+        .loading-bar {
+            width: 220px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 999px;
+            margin: 1rem auto 0;
+            overflow: hidden;
+        }
+        .loading-progress {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--uz-blue), var(--uz-gold), var(--uz-green));
+            animation: loadProgress 1.1s ease-out forwards;
+        }
+
+        @keyframes spinCW { to { transform: rotate(360deg); } }
+        @keyframes spinCCW { to { transform: rotate(-360deg); } }
+        @keyframes loadProgress { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 900;
+            background: var(--nav-bg);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        .nav-link-item {
+            position: relative;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            padding: 0.25rem 0;
+            white-space: nowrap;
+            transition: color 0.25s ease;
+        }
+        .nav-link-item::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--uz-blue), var(--uz-gold));
+            transition: width 0.25s ease;
+        }
+        .nav-link-item:hover {
+            color: var(--uz-blue);
+        }
+        .nav-link-item:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 112px 0 64px;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: -6%;
+            background: url('https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?auto=format&fit=crop&w=1920&q=85') center/cover no-repeat;
+            z-index: -3;
+            transform: scale(1.06);
+            transition: transform 0.2s ease-out;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(5, 14, 24, 0.9) 0%, rgba(0, 74, 94, 0.72) 52%, rgba(10, 46, 28, 0.86) 100%);
+            z-index: -2;
+        }
+        .uzbek-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.08;
+            background-image: radial-gradient(circle at 24px 24px, #D4AF37 2px, transparent 0),
+                              radial-gradient(circle at 72px 72px, #0099B5 2px, transparent 0);
+            background-size: 96px 96px;
+            z-index: -1;
+        }
+
+        .hero-title {
+            font-size: clamp(2.6rem, 6.8vw, 5.25rem);
+            font-weight: 800;
+            line-height: 1.08;
+            background: linear-gradient(90deg, #FFFFFF 0%, #7CE7FF 45%, #F3D066 75%, #65E880 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleGradient 6s ease infinite;
+        }
+        @keyframes titleGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .btn-primary-uz {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.85rem 1.65rem;
+            border-radius: 14px;
+            font-weight: 600;
+            color: #ffffff;
+            background: linear-gradient(135deg, var(--uz-blue), var(--uz-green));
+            box-shadow: 0 8px 24px rgba(0, 153, 181, 0.35);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary-uz:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(30, 181, 58, 0.42);
+        }
+
+        .btn-glass-uz {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.85rem 1.65rem;
+            border-radius: 14px;
+            font-weight: 600;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            backdrop-filter: blur(10px);
+            transition: background-color 0.25s ease, transform 0.25s ease;
+            cursor: pointer;
+        }
+        .btn-glass-uz:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Timeline */
+        .timeline-track {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding-left: 2rem;
+        }
+        .timeline-track::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--uz-blue), var(--uz-gold), var(--uz-green));
+            border-radius: 999px;
+        }
+        .timeline-node {
+            position: relative;
+            margin-bottom: 1.75rem;
+        }
+        .timeline-node::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 1.35rem;
+            width: 19px;
+            height: 19px;
+            border-radius: 50%;
+            background: var(--uz-gold);
+            border: 4px solid var(--bg-primary);
+            box-shadow: 0 0 0 2px var(--uz-gold);
+        }
+
+        /* Interactive SVG Map */
+        .region-path {
+            fill: rgba(0, 153, 181, 0.22);
+            stroke: var(--uz-gold);
+            stroke-width: 2;
+            cursor: pointer;
+            transition: fill 0.25s ease, transform 0.25s ease;
+        }
+        .region-path:hover {
+            fill: rgba(30, 181, 58, 0.42);
+        }
+        .region-path.active {
+            fill: rgba(212, 175, 55, 0.62);
+            stroke: #ffffff;
+            stroke-width: 2.5;
+        }
+        .map-labels text {
+            font-size: 11px;
+            font-weight: 600;
+            fill: var(--text-primary);
+            text-anchor: middle;
+            pointer-events: none;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Overlays & Drawers */
+        .overlay-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 10, 18, 0.78);
+            backdrop-filter: blur(8px);
+            z-index: 1200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .overlay-backdrop.open {
+            display: flex;
+        }
+
+        .favorites-drawer {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: min(100%, 400px);
+            height: 100vh;
+            background: var(--bg-secondary);
+            border-left: 1px solid var(--border-glass);
+            z-index: 1300;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.35s ease;
+            box-shadow: -15px 0 40px rgba(0, 0, 0, 0.45);
+        }
+        .favorites-drawer.open {
+            right: 0;
+        }
+
+        .back-to-top {
+            position: fixed;
+            right: 1.25rem;
+            bottom: 1.25rem;
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--uz-blue), var(--uz-green));
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 8px 22px rgba(0, 153, 181, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(12px);
+            transition: all 0.3s ease;
+            z-index: 850;
+        }
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Intro Preloader -->
+    <div id="preloader" class="preloader" aria-hidden="true">
+        <div class="text-center px-6">
+            <div class="uz-spinner">
+                <span class="ring ring-1"></span>
+                <span class="ring ring-2"></span>
+                <span class="ring ring-3"></span>
+                <i class="fa-solid fa-star-and-crescent text-2xl text-amber-400"></i>
+            </div>
+            <h2 class="font-display text-3xl font-extrabold text-white tracking-wider">MEN O‘ZBEGIM</h2>
+            <p id="preloaderSlogan" class="text-xs sm:text-sm text-amber-300 tracking-widest mt-1 uppercase">MENING G‘URURIM, MENING VATANIM!</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="navbar" id="navbar">
+        <div class="flag-ribbon">
+            <span class="f-blue"></span>
+            <span class="f-red"></span>
+            <span class="f-white"></span>
+            <span class="f-red"></span>
+            <span class="f-green"></span>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-3">
+            <a href="#hero" class="flex items-center gap-3 shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0099B5] to-[#1EB53A] flex items-center justify-center text-white shadow-md">
+                    <i class="fa-solid fa-mosque text-lg"></i>
+                </div>
+                <div class="leading-tight">
+                    <span class="font-display font-extrabold text-base sm:text-lg bg-gradient-to-r from-[#0099B5] via-[#D4AF37] to-[#1EB53A] bg-clip-text text-transparent block">MEN O‘ZBEGIM</span>
+                    <span class="text-[11px] opacity-75 hidden sm:block" data-i18n="nav_sub">Buyuk yurt merosi</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden xl:flex items-center gap-4" aria-label="Asosiy menyu">
+                <a href="#history" class="nav-link-item" data-i18n="nav_history">Tarix</a>
+                <a href="#ancestors" class="nav-link-item" data-i18n="nav_ancestors">Ajdodlar</a>
+                <a href="#places" class="nav-link-item" data-i18n="nav_places">Manzillar</a>
+                <a href="#values" class="nav-link-item" data-i18n="nav_values">Qadriyatlar</a>
+                <a href="#cuisine" class="nav-link-item" data-i18n="nav_cuisine">Taomlar</a>
+                <a href="#arts" class="nav-link-item" data-i18n="nav_arts">San'at</a>
+                <a href="#achievements" class="nav-link-item" data-i18n="nav_achievements">Yutuqlar</a>
+                <a href="#map-section" class="nav-link-item" data-i18n="nav_map">Xarita</a>
+                <a href="#gallery" class="nav-link-item" data-i18n="nav_gallery">Galereya</a>
+                <a href="#quiz-section" class="nav-link-item" data-i18n="nav_quiz">Viktorina</a>
+                <a href="#contact" class="nav-link-item" data-i18n="nav_contact">Aloqa</a>
+            </nav>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button type="button" id="searchToggle" class="w-9 h-9 rounded-xl border border-current/15 flex items-center justify-center hover:bg-[#0099B5] hover:text-white transition" aria-label="Qidiruv" title="Qidiruv">
+                    <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                </button>
+                <button type="button" id="favoritesToggle" class="relative w-9 h-9 rounded-xl border border-current/15 flex items-center justify-center hover:bg-[#0099B5] hover:text-white transition" aria-label="Sevimlilar" title="Sevimlilar">
+                    <i class="fa-solid fa-heart text-sm"></i>
+                    <span id="favCount" class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-[#CE1126] text-white text-[10px] font-bold flex items-center justify-center">0</span>
+                </button>
+                <button type="button" id="langToggle" class="px-2.5 h-9 rounded-xl border border-current/15 text-xs font-bold hover:bg-[#0099B5] hover:text-white transition" aria-label="Tilni almashtirish">UZ</button>
+                <button type="button" id="themeToggle" class="w-9 h-9 rounded-xl border border-current/15 flex items-center justify-center hover:bg-[#0099B5] hover:text-white transition" aria-label="Rejimni almashtirish" title="Dark / Light Mode">
+                    <i id="themeIcon" class="fa-solid fa-sun text-sm"></i>
+                </button>
+                <button type="button" id="hamburgerBtn" class="xl:hidden w-9 h-9 rounded-xl border border-current/15 flex items-center justify-center" aria-label="Mobil menyu" aria-expanded="false">
+                    <i id="hamburgerIcon" class="fa-solid fa-bars text-base"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile & Tablet Navigation Drawer -->
+        <div id="mobileMenu" class="hidden xl:hidden border-t border-current/10 px-4 py-4 space-y-2" style="background: var(--nav-bg);">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                <a href="#history" class="mobile-nav-link px-3 py-2 rounded-xl bg-current/5 text-sm font-medium" data-i18n="nav_history">Tarix</a>
+                <a href="#ancestors" class="mobile-nav-link px-3 py-2 rounded-xl bg-current/5 text-sm font-medium" data-i18n="nav_ancestors">Ajdodlar</a>
+                <a href="#places" class="mobile-nav-link px-3 py-2 rounded-xl bg-current/5 text-sm font-medium" data-i18n="nav_places">Manzillar</a>
+                <a href="#values" class="mobile-nav-link px-3 py-2 rounded-xl bg-current/5 text-sm font-medium" data-i18n="nav_values">Qadriyatlar</a>
+                <a href="#cuisine" class="mobile-nav-link px-3 py-2 rounded-xl bg-current/5 text-sm font-medium" data-i18n="nav_cuisine">Taomlar</a>
+                <a href="#arts" class="mobile-nav-link px-3 py-2 rounded-xl bg-current/5 text-sm font-medium" data-i18n="nav_arts">San'at</a>
+                <a href="#achievements" class="mobile-nav-link px-3 py-2 rounded-xl bg-current/5 text-sm font-medium" data-i18n="nav_achievements">Yutuqlar</a>
+                <a href="#map-section" class="mobile-nav-link px-3 py-2 rounded-xl bg-current/5 text-sm font-medium" data-i18n="nav_map">Xarita</a>
+                <a href="#gallery" class="mobile-nav-link px-3 py-2 rounded-xl bg-current/5 text-sm font-medium" data-i18n="nav_gallery">Galereya</a>
+                <a href="#quiz-section" class="mobile-nav-link px-3 py-2 rounded-xl bg-current/5 text-sm font-medium" data-i18n="nav_quiz">Viktorina</a>
+                <a href="#contact" class="mobile-nav-link px-3 py-2 rounded-xl bg-current/5 text-sm font-medium col-span-2 sm:col-span-1" data-i18n="nav_contact">Aloqa</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Live Search Overlay -->
+    <div id="searchOverlay" class="overlay-backdrop" aria-hidden="true">
+        <div class="glass-card w-full max-w-2xl p-5 sm:p-6">
+            <div class="flex items-center gap-3 pb-4 border-b border-current/15">
+                <i class="fa-solid fa-magnifying-glass text-[#0099B5] text-lg"></i>
+                <input type="text" id="globalSearchInput" class="w-full bg-transparent outline-none text-base" placeholder="Ajdodlar, shaharlar, taomlar yoki san'atni qidiring..." autocomplete="off">
+                <button type="button" id="closeSearch" class="w-9 h-9 rounded-xl bg-current/10 flex items-center justify-center hover:bg-[#CE1126] hover:text-white transition" aria-label="Qidiruvni yopish">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="searchResults" class="mt-4 max-h-80 overflow-y-auto space-y-2.5">
+                <p id="searchHint" class="text-sm opacity-75 text-center py-6" data-i18n="search_hint">Qidirish uchun kamida 2 ta harf kiriting (masalan: Samarqand, Temur, Osh, Atlas)...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Favorites Drawer -->
+    <aside id="favoritesDrawer" class="favorites-drawer" aria-hidden="true">
+        <div class="p-5 border-b border-current/15 flex items-center justify-between">
+            <h3 class="font-display font-bold text-lg flex items-center gap-2">
+                <i class="fa-solid fa-heart text-[#CE1126]"></i>
+                <span data-i18n="fav_title">Sevimlilar ro‘yxati</span>
+            </h3>
+            <button type="button" id="closeFavorites" class="w-9 h-9 rounded-xl bg-current/10 flex items-center justify-center hover:bg-[#CE1126] hover:text-white transition" aria-label="Sevimlilar panelini yopish">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div id="favoritesList" class="p-5 flex-1 overflow-y-auto space-y-3"></div>
+    </aside>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section id="hero" class="hero-section">
+            <div id="heroBg" class="hero-bg"></div>
+            <div class="hero-overlay"></div>
+            <div class="uzbek-pattern"></div>
+
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center text-white relative z-10">
+                <div class="reveal inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-semibold tracking-wider mb-5">
+                    <i class="fa-solid fa-sparkles"></i>
+                    <span data-i18n="slogan">MEN O‘ZBEGIM — MENING G‘URURIM, MENING VATANIM!</span>
+                </div>
+
+                <h1 class="hero-title reveal mb-4">MEN O‘ZBEGIM</h1>
+
+                <p class="reveal text-base sm:text-xl text-slate-100/90 max-w-3xl mx-auto mb-8" data-i18n="hero_desc">
+                    Buyuk Ipak yo‘lining yuragi, ilm-fan beshigi, mehmondo‘st xalq va yuksak kelajak sari intilayotgan muqaddas zaminning interaktiv solnomasi.
+                </p>
+
+                <div class="reveal flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-10">
+                    <a href="#places" class="btn-primary-uz">
+                        <i class="fa-solid fa-compass"></i>
+                        <span data-i18n="btn_explore">O‘zbekistonni kashf etish</span>
+                    </a>
+                    <a href="#history" class="btn-glass-uz">
+                        <i class="fa-solid fa-landmark"></i>
+                        <span data-i18n="btn_history">Bizning tariximiz</span>
+                    </a>
+                </div>
+
+                <!-- Daily Historical Fact & Key Statistics -->
+                <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-4 text-left">
+                    <div class="lg:col-span-7 glass-card p-4 sm:p-5 text-white flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day"></i>
+                                <span data-i18n="daily_fact_title">Bugungi kunning tarixiy fakti</span>
+                            </span>
+                            <button type="button" id="nextFactBtn" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-slate-950 flex items-center justify-center transition" title="Keyingi fakt" aria-label="Keyingi tarixiy fakt">
+                                <i class="fa-solid fa-rotate text-xs"></i>
+                            </button>
+                        </div>
+                        <p id="dailyFactText" class="text-sm sm:text-base text-slate-100"></p>
+                    </div>
+
+                    <div class="lg:col-span-5 glass-card p-4 sm:p-5 text-white grid grid-cols-3 gap-2 items-center text-center">
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-extrabold text-amber-300">3000+</div>
+                            <div class="text-xs text-slate-200/80" data-i18n="stat_years">Yillik tarix</div>
+                        </div>
+                        <div class="border-x border-white/15">
+                            <div class="font-display text-2xl sm:text-3xl font-extrabold text-cyan-300">14</div>
+                            <div class="text-xs text-slate-200/80" data-i18n="stat_regions">Hududlar</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-300">37M+</div>
+                            <div class="text-xs text-slate-200/80" data-i18n="stat_pop">Aholi</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1. TARIXIMIZ -->
+        <section id="history" class="py-20 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="reveal text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#0099B5]" data-i18n="tag_history">Shonli o‘tmish</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-2 mb-3" data-i18n="title_history">Bizning Buyuk Tariximiz</h2>
+                    <p class="opacity-80 text-sm sm:text-base" data-i18n="desc_history">Qadimgi So‘g‘diyona va Xorazmdan tortib, Temuriylar renessansi va Yangi O‘zbekistongacha bo‘lgan shonli yo‘l.</p>
+                </div>
+
+                <div id="timelineContainer" class="timeline-track"></div>
+            </div>
+        </section>
+
+        <!-- 2. BUYUK AJDODLARIMIZ -->
+        <section id="ancestors" class="py-20 sm:py-24 section-alt">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="reveal text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#D4AF37]" data-i18n="tag_ancestors">Jahon tamadduni ustunlari</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-2 mb-3" data-i18n="title_ancestors">Buyuk Ajdodlarimiz</h2>
+                    <p class="opacity-80 text-sm sm:text-base" data-i18n="desc_ancestors">Insoniyat tarixida o‘chmas iz qoldirgan sarkarda, mutafakkir va qomusiy olimlarimiz.</p>
+                </div>
+
+                <div id="ancestorsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- 3. GO'ZAL O'ZBEKISTON -->
+        <section id="places" class="py-20 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="reveal text-center max-w-3xl mx-auto mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#1EB53A]" data-i18n="tag_places">Betakror zamin</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-2 mb-3" data-i18n="title_places">Go‘zal O‘zbekiston Manzillari</h2>
+                    <p class="opacity-80 text-sm sm:text-base" data-i18n="desc_places">Moviy gumbazli qadimiy shaharlardan tortib, purviqor tog‘lar va zamonaviy majmualargacha.</p>
+                </div>
+
+                <div id="placesFilter" class="reveal flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10">
+                    <button type="button" data-filter="all" class="place-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-[#0099B5] to-[#1EB53A] text-white shadow" data-i18n="filter_all">Barchasi</button>
+                    <button type="button" data-filter="historic" class="place-filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass-card hover:border-amber-400" data-i18n="filter_historic">Tarixiy shaharlar</button>
+                    <button type="button" data-filter="modern" class="place-filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass-card hover:border-amber-400" data-i18n="filter_modern">Zamonaviy</button>
+                    <button type="button" data-filter="nature" class="place-filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass-card hover:border-amber-400" data-i18n="filter_nature">Tabiat</button>
+                </div>
+
+                <div id="placesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- 4. MILLIY QADRIYATLARIMIZ -->
+        <section id="values" class="py-20 sm:py-24 section-alt">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="reveal text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#0099B5]" data-i18n="tag_values">Ma'naviy xazina</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-2 mb-3" data-i18n="title_values">Milliy Qadriyatlarimiz</h2>
+                    <p class="opacity-80 text-sm sm:text-base" data-i18n="desc_values">Asrlar osha avloddan-avlodga o‘tib kelayotgan urf-odat, mehr-oqibat va mehmondo‘stlik an'analari.</p>
+                </div>
+
+                <div id="valuesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- 5. MILLIY TAOMLAR -->
+        <section id="cuisine" class="py-20 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="reveal text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#D4AF37]" data-i18n="tag_cuisine">Sharqona lazzat</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-2 mb-3" data-i18n="title_cuisine">O‘zbek Milliy Taomlari</h2>
+                    <p class="opacity-80 text-sm sm:text-base" data-i18n="desc_cuisine">YUNESKO nomoddiy madaniy merosiga kiritilgan palovdan tortib, tandir somsa va lag‘mongacha.</p>
+                </div>
+
+                <div id="cuisineGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- 6. MILLIY SAN'AT -->
+        <section id="arts" class="py-20 sm:py-24 section-alt">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="reveal text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#1EB53A]" data-i18n="tag_arts">Nafis hunarmandchilik</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-2 mb-3" data-i18n="title_arts">Milliy San'at va Hunarmandchilik</h2>
+                    <p class="opacity-80 text-sm sm:text-base" data-i18n="desc_arts">Kamalak ranglaridagi atlas, Rishton kulolchiligi, kashtachilik, Shashmaqom navolari va milliy raqs.</p>
+                </div>
+
+                <div id="artsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- 7. O'ZBEKISTON YUTUQLARI -->
+        <section id="achievements" class="py-20 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="reveal text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#0099B5]" data-i18n="tag_ach">Zamonaviy yuksalish</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-2 mb-3" data-i18n="title_ach">O‘zbekiston Yutuqlari</h2>
+                    <p class="opacity-80 text-sm sm:text-base" data-i18n="desc_ach">Sport maydonlaridagi g‘alabalar, IT-texnologiyalar rivoji, ilm-fan va yashil energetika zafarlari.</p>
+                </div>
+
+                <div id="achievementsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- 8. INTERAKTIV XARITA -->
+        <section id="map-section" class="py-20 sm:py-24 section-alt">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="reveal text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#D4AF37]" data-i18n="tag_map">14 hudud — yagona vatan</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-2 mb-3" data-i18n="title_map">O‘zbekiston Interaktiv Xaritasi</h2>
+                    <p class="opacity-80 text-sm sm:text-base" data-i18n="desc_map">Xaritadagi hudud yoki tugmani tanlang va viloyat haqida ma'lumot oling.</p>
+                </div>
+
+                <div class="reveal glass-card p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-7">
+                        <svg viewBox="0 0 800 490" class="w-full h-auto rounded-2xl bg-black/15 p-2" id="uzMap" role="img" aria-label="O'zbekiston hududlari interaktiv xaritasi">
+                            <path class="region-path active" data-region="qoraqalpogiston" d="M40,75 L195,55 L235,165 L170,238 L68,218 L28,138 Z" />
+                            <path class="region-path" data-region="xorazm" d="M170,238 L232,218 L252,258 L190,278 Z" />
+                            <path class="region-path" data-region="navoiy" d="M235,165 L395,145 L432,265 L292,286 L252,258 Z" />
+                            <path class="region-path" data-region="buxoro" d="M252,258 L372,276 L382,356 L272,346 Z" />
+                            <path class="region-path" data-region="samarqand" d="M382,286 L472,280 L482,336 L386,342 Z" />
+                            <path class="region-path" data-region="qashqadaryo" d="M382,342 L482,336 L492,406 L372,396 Z" />
+                            <path class="region-path" data-region="surxondaryo" d="M452,400 L522,390 L516,472 L446,462 Z" />
+                            <path class="region-path" data-region="jizzax" d="M472,260 L536,260 L542,326 L482,326 Z" />
+                            <path class="region-path" data-region="sirdaryo" d="M536,260 L576,260 L576,312 L542,312 Z" />
+                            <path class="region-path" data-region="toshkent_vil" d="M576,214 L652,204 L656,292 L576,292 Z" />
+                            <path class="region-path" data-region="toshkent_sh" d="M598,242 L628,242 L628,268 L598,268 Z" />
+                            <path class="region-path" data-region="namangan" d="M656,240 L728,230 L728,272 L656,272 Z" />
+                            <path class="region-path" data-region="fargona" d="M652,272 L736,272 L732,312 L648,308 Z" />
+                            <path class="region-path" data-region="andijon" d="M728,250 L782,250 L778,292 L732,292 Z" />
+
+                            <g class="map-labels">
+                                <text x="118" y="150">Qoraqalpog‘iston</text>
+                                <text x="202" y="252">Xorazm</text>
+                                <text x="328" y="220">Navoiy</text>
+                                <text x="316" y="316">Buxoro</text>
+                                <text x="428" y="314">Samarqand</text>
+                                <text x="428" y="376">Qashqadaryo</text>
+                                <text x="482" y="440">Surxondaryo</text>
+                                <text x="506" y="296">Jizzax</text>
+                                <text x="558" y="290">Sirdaryo</text>
+                                <text x="614" y="228">Toshkent</text>
+                                <text x="690" y="256">Namangan</text>
+                                <text x="690" y="294">Farg‘ona</text>
+                                <text x="754" y="276">Andijon</text>
+                            </g>
+                        </svg>
+
+                        <div id="regionPills" class="mt-4 flex flex-wrap gap-1.5"></div>
+                    </div>
+
+                    <div id="regionInfoPanel" class="lg:col-span-5 p-5 sm:p-6 rounded-2xl bg-current/5 border border-current/10">
+                        <span id="regBadge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-400 mb-3"></span>
+                        <h3 id="regName" class="font-display text-2xl font-bold mb-2"></h3>
+                        <p id="regDesc" class="text-sm opacity-85 mb-5"></p>
+                        <div class="space-y-2 text-sm border-t border-current/10 pt-4">
+                            <div><strong data-i18n="reg_center_lbl">Markazi:</strong> <span id="regCenter" class="opacity-85"></span></div>
+                            <div><strong data-i18n="reg_area_lbl">Maydoni:</strong> <span id="regArea" class="opacity-85"></span></div>
+                            <div><strong data-i18n="reg_famous_lbl">Mashhur maskanlar:</strong> <span id="regFamous" class="opacity-85"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. GALEREYA -->
+        <section id="gallery" class="py-20 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="reveal text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#0099B5]" data-i18n="tag_gal">Fotolavhalar</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-2 mb-3" data-i18n="title_gal">O‘zbekiston Go‘zalligi Galereyasi</h2>
+                    <p class="opacity-80 text-sm sm:text-base" data-i18n="desc_gal">Rasmni to‘liq ekranda ko‘rish uchun ustiga bosing.</p>
+                </div>
+
+                <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </div>
+        </section>
+
+        <!-- MINI-VIKTORINA -->
+        <section id="quiz-section" class="py-20 sm:py-24 section-alt">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6">
+                <div class="reveal text-center mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#1EB53A]" data-i18n="tag_quiz">Bilimingizni sinang</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-2 mb-3" data-i18n="title_quiz">O‘zbekistonni qanchalik yaxshi bilasiz?</h2>
+                    <p class="opacity-80 text-sm sm:text-base" data-i18n="desc_quiz">5 ta savolga javob bering va natijangizni ko‘ring!</p>
+                </div>
+
+                <div id="quizBox" class="reveal glass-card p-6 sm:p-8">
+                    <div class="w-full h-2 rounded-full bg-current/10 overflow-hidden mb-5">
+                        <div id="quizProgress" class="h-full bg-gradient-to-r from-[#0099B5] via-[#D4AF37] to-[#1EB53A] transition-all duration-300" style="width: 20%;"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-xs sm:text-sm font-semibold opacity-80 mb-3">
+                        <span id="quizCounter">Savol 1 / 5</span>
+                        <span id="quizScoreBadge" class="text-amber-400">Ball: 0</span>
+                    </div>
+                    <h3 id="quizQuestion" class="text-lg sm:text-xl font-bold mb-5"></h3>
+                    <div id="quizOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5"></div>
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-current/10">
+                        <p id="quizFeedback" class="text-sm font-medium"></p>
+                        <button type="button" id="nextQuizBtn" class="btn-primary-uz hidden" data-i18n="btn_next">Keyingi savol</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. BIZ BILAN BOG'LANISH -->
+        <section id="contact" class="py-20 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="reveal text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#D4AF37]" data-i18n="tag_contact">Muloqot maydoni</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-2 mb-3" data-i18n="title_contact">Biz Bilan Bog‘lanish</h2>
+                    <p class="opacity-80 text-sm sm:text-base" data-i18n="desc_contact">Fikr-mulohazalaringiz, sayohat taassurotlaringiz yoki hamkorlik takliflaringizni yuboring.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-5 glass-card p-6 sm:p-8 flex flex-col justify-between reveal">
+                        <div>
+                            <h3 class="font-display text-2xl font-bold mb-3" data-i18n="contact_card_title">“MEN O‘ZBEGIM” Madaniy Portali</h3>
+                            <p class="text-sm opacity-80 mb-6" data-i18n="contact_card_desc">Milliy merosimiz, tariximiz va zamonaviy yutuqlarimizni keng targ‘ib etuvchi interaktiv platforma.</p>
+
+                            <div class="space-y-3.5 text-sm">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-location-dot text-[#0099B5] w-4"></i>
+                                    <span>Toshkent shahri, Amir Temur shoh ko‘chasi</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-envelope text-[#1EB53A] w-4"></i>
+                                    <span>info@menozbegim.uz</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-phone text-[#D4AF37] w-4"></i>
+                                    <span>+998 (71) 200-20-26</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 mt-8 pt-6 border-t border-current/10">
+                            <a href="#contact" class="w-10 h-10 rounded-xl bg-current/10 flex items-center justify-center hover:bg-[#0099B5] hover:text-white transition" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                            <a href="#contact" class="w-10 h-10 rounded-xl bg-current/10 flex items-center justify-center hover:bg-[#0099B5] hover:text-white transition" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#contact" class="w-10 h-10 rounded-xl bg-current/10 flex items-center justify-center hover:bg-[#0099B5] hover:text-white transition" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                            <a href="#contact" class="w-10 h-10 rounded-xl bg-current/10 flex items-center justify-center hover:bg-[#0099B5] hover:text-white transition" aria-label="Globe"><i class="fa-solid fa-globe"></i></a>
+                        </div>
+                    </div>
+
+                    <form id="contactForm" class="lg:col-span-7 glass-card p-6 sm:p-8 space-y-4 reveal" novalidate>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="userName" class="block text-sm font-medium mb-1.5" data-i18n="lbl_name">Ismingiz</label>
+                                <input type="text" id="userName" required placeholder="Ismingizni kiriting" class="w-full px-4 py-2.5 rounded-xl bg-current/5 border border-current/15 outline-none focus:border-[#0099B5]">
+                            </div>
+                            <div>
+                                <label for="userEmail" class="block text-sm font-medium mb-1.5" data-i18n="lbl_email">Elektron pochta</label>
+                                <input type="email" id="userEmail" required placeholder="example@mail.uz" class="w-full px-4 py-2.5 rounded-xl bg-current/5 border border-current/15 outline-none focus:border-[#0099B5]">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="userSubject" class="block text-sm font-medium mb-1.5" data-i18n="lbl_subject">Mavzu</label>
+                            <select id="userSubject" class="w-full px-4 py-2.5 rounded-xl bg-current/5 border border-current/15 outline-none focus:border-[#0099B5]">
+                                <option value="impression">Taassurot va fikr-mulohaza</option>
+                                <option value="tourism">Sayohat va turizm</option>
+                                <option value="cooperation">Hamkorlik taklifi</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="userMessage" class="block text-sm font-medium mb-1.5" data-i18n="lbl_msg">Xabaringiz</label>
+                            <textarea id="userMessage" rows="4" required placeholder="Xabaringizni shu yerga yozing..." class="w-full px-4 py-2.5 rounded-xl bg-current/5 border border-current/15 outline-none focus:border-[#0099B5]"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary-uz w-full">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span data-i18n="btn_send">Xabarni yuborish</span>
+                        </button>
+
+                        <div id="formStatus" class="text-sm font-medium pt-1" role="status"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-current/10" style="background: var(--bg-secondary);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <h3 class="font-display font-extrabold text-lg">MEN O‘ZBEGIM</h3>
+                <p class="text-xs sm:text-sm opacity-75" data-i18n="slogan">MEN O‘ZBEGIM — MENING G‘URURIM, MENING VATANIM!</p>
+            </div>
+            <p class="text-xs sm:text-sm opacity-75">&copy; 2026 MEN O‘ZBEGIM. <span data-i18n="rights">Barcha huquqlar himoyalangan.</span></p>
+        </div>
+        <div class="flag-ribbon">
+            <span class="f-blue"></span>
+            <span class="f-red"></span>
+            <span class="f-white"></span>
+            <span class="f-red"></span>
+            <span class="f-green"></span>
+        </div>
+    </footer>
+
+    <!-- Detail Modal -->
+    <div id="detailModal" class="overlay-backdrop" aria-hidden="true">
+        <div class="glass-card w-full max-w-2xl p-5 sm:p-7 relative max-h-[90vh] overflow-y-auto">
+            <button type="button" id="closeModal" class="w-9 h-9 rounded-xl bg-current/10 flex items-center justify-center hover:bg-[#CE1126] hover:text-white transition float-right" aria-label="Modalni yopish">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modalBody" class="clear-both pt-2"></div>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="overlay-backdrop" aria-hidden="true">
+        <div class="max-w-4xl w-full text-center relative">
+            <button type="button" id="closeLightbox" class="w-10 h-10 rounded-xl bg-white/15 text-white flex items-center justify-center hover:bg-[#CE1126] transition ml-auto mb-3" aria-label="Galereya oynasini yopish">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <img id="lightboxImg" src="" alt="" class="w-full max-h-[75vh] object-contain rounded-2xl mx-auto shadow-2xl">
+            <p id="lightboxCaption" class="text-white text-sm sm:text-base font-medium mt-3"></p>
+        </div>
+    </div>
+
+    <!-- Back to Top -->
+    <button type="button" id="backToTop" class="back-to-top" aria-label="Yuqoriga qaytish" title="Yuqoriga">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const FALLBACK_IMG = 'https://placehold.co/800x520/0d2438/f3d066?text=MEN+OZBEGIM';
+
+            function applyImageFallback(imgEl, titleText) {
+                if (!imgEl) return;
+                imgEl.addEventListener('error', function () {
+                    if (imgEl.dataset.fallbackApplied) return;
+                    imgEl.dataset.fallbackApplied = '1';
+                    const safeLabel = encodeURIComponent((titleText || 'MEN OZBEGIM').slice(0, 24));
+                    imgEl.src = `https://placehold.co/800x520/0d2438/f3d066?text=${safeLabel}`;
+                });
+            }
+
+            // =========================================================================
+            // DATA DEFINITIONS (UZ & EN)
+            // =========================================================================
+            const I18N = {
+                uz: {
+                    slogan: 'MEN O‘ZBEGIM — MENING G‘URURIM, MENING VATANIM!',
+                    nav_sub: 'Buyuk yurt merosi',
+                    nav_history: 'Tarix',
+                    nav_ancestors: 'Ajdodlar',
+                    nav_places: 'Manzillar',
+                    nav_values: 'Qadriyatlar',
+                    nav_cuisine: 'Taomlar',
+                    nav_arts: "San'at",
+                    nav_achievements: 'Yutuqlar',
+                    nav_map: 'Xarita',
+                    nav_gallery: 'Galereya',
+                    nav_quiz: 'Viktorina',
+                    nav_contact: 'Aloqa',
+                    search_hint: 'Qidirish uchun kamida 2 ta harf kiriting (masalan: Samarqand, Temur, Osh, Atlas)...',
+                    fav_title: 'Sevimlilar ro‘yxati',
+                    hero_desc: 'Buyuk Ipak yo‘lining yuragi, ilm-fan beshigi, mehmondo‘st xalq va yuksak kelajak sari intilayotgan muqaddas zaminning interaktiv solnomasi.',
+                    btn_explore: 'O‘zbekistonni kashf etish',
+                    btn_history: 'Bizning tariximiz',
+                    daily_fact_title: 'Bugungi kunning tarixiy fakti',
+                    stat_years: 'Yillik tarix',
+                    stat_regions: 'Hududlar',
+                    stat_pop: 'Aholi',
+                    tag_history: 'Shonli o‘tmish',
+                    title_history: 'Bizning Buyuk Tariximiz',
+                    desc_history: 'Qadimgi So‘g‘diyona va Xorazmdan tortib, Temuriylar renessansi va Yangi O‘zbekistongacha bo‘lgan shonli yo‘l.',
+                    tag_ancestors: 'Jahon tamadduni ustunlari',
+                    title_ancestors: 'Buyuk Ajdodlarimiz',
+                    desc_ancestors: 'Insoniyat tarixida o‘chmas iz qoldirgan sarkarda, mutafakkir va qomusiy olimlarimiz.',
+                    tag_places: 'Betakror zamin',
+                    title_places: 'Go‘zal O‘zbekiston Manzillari',
+                    desc_places: 'Moviy gumbazli qadimiy shaharlardan tortib, purviqor tog‘lar va zamonaviy majmualargacha.',
+                    filter_all: 'Barchasi',
+                    filter_historic: 'Tarixiy shaharlar',
+                    filter_modern: 'Zamonaviy',
+                    filter_nature: 'Tabiat',
+                    tag_values: "Ma'naviy xazina",
+                    title_values: 'Milliy Qadriyatlarimiz',
+                    desc_values: 'Asrlar osha avloddan-avlodga o‘tib kelayotgan urf-odat, mehr-oqibat va mehmondo‘stlik an’analari.',
+                    tag_cuisine: 'Sharqona lazzat',
+                    title_cuisine: 'O‘zbek Milliy Taomlari',
+                    desc_cuisine: 'YUNESKO nomoddiy madaniy merosiga kiritilgan palovdan tortib, tandir somsa va lag‘mongacha.',
+                    tag_arts: 'Nafis hunarmandchilik',
+                    title_arts: "Milliy San'at va Hunarmandchilik",
+                    desc_arts: 'Kamalak ranglaridagi atlas, Rishton kulolchiligi, kashtachilik, Shashmaqom navolari va milliy raqs.',
+                    tag_ach: 'Zamonaviy yuksalish',
+                    title_ach: 'O‘zbekiston Yutuqlari',
+                    desc_ach: 'Sport maydonlaridagi g‘alabalar, IT-texnologiyalar rivoji, ilm-fan va yashil energetika zafarlari.',
+                    tag_map: '14 hudud — yagona vatan',
+                    title_map: 'O‘zbekiston Interaktiv Xaritasi',
+                    desc_map: 'Xaritadagi hudud yoki tugmani tanlang va viloyat haqida ma’lumot oling.',
+                    reg_center_lbl: 'Markazi:',
+                    reg_area_lbl: 'Maydoni:',
+                    reg_famous_lbl: 'Mashhur maskanlar:',
+                    tag_gal: 'Fotolavhalar',
+                    title_gal: 'O‘zbekiston Go‘zalligi Galereyasi',
+                    desc_gal: 'Rasmni to‘liq ekranda ko‘rish uchun ustiga bosing.',
+                    tag_quiz: 'Bilimingizni sinang',
+                    title_quiz: 'O‘zbekistonni qanchalik yaxshi bilasiz?',
+                    desc_quiz: '5 ta savolga javob bering va natijangizni ko‘ring!',
+                    btn_next: 'Keyingi savol',
+                    tag_contact: 'Muloqot maydoni',
+                    title_contact: 'Biz Bilan Bog‘lanish',
+                    desc_contact: 'Fikr-mulohazalaringiz, sayohat taassurotlaringiz yoki hamkorlik takliflaringizni yuboring.',
+                    contact_card_title: '“MEN O‘ZBEGIM” Madaniy Portali',
+                    contact_card_desc: 'Milliy merosimiz, tariximiz va zamonaviy yutuqlarimizni keng targ‘ib etuvchi interaktiv platforma.',
+                    lbl_name: 'Ismingiz',
+                    lbl_email: 'Elektron pochta',
+                    lbl_subject: 'Mavzu',
+                    lbl_msg: 'Xabaringiz',
+                    btn_send: 'Xabarni yuborish',
+                    rights: 'Barcha huquqlar himoyalangan.',
+                    details_btn: 'Batafsil',
+                    fav_empty: 'Sevimlilar ro‘yxati hozircha bo‘sh. Istalgan karta ustidagi yurakcha tugmasini bosing.'
+                },
+                en: {
+                    slogan: 'I AM UZBEK — MY PRIDE, MY HOMELAND!',
+                    nav_sub: 'Heritage of a great land',
+                    nav_history: 'History',
+                    nav_ancestors: 'Ancestors',
+                    nav_places: 'Places',
+                    nav_values: 'Values',
+                    nav_cuisine: 'Cuisine',
+                    nav_arts: 'Arts',
+                    nav_achievements: 'Achievements',
+                    nav_map: 'Map',
+                    nav_gallery: 'Gallery',
+                    nav_quiz: 'Quiz',
+                    nav_contact: 'Contact',
+                    search_hint: 'Type at least 2 characters to search (e.g. Samarkand, Temur, Plov, Atlas)...',
+                    fav_title: 'Favorites List',
+                    hero_desc: 'An interactive chronicle of the heart of the Great Silk Road, cradle of science, hospitable people, and a sacred land advancing toward a bright future.',
+                    btn_explore: 'Explore Uzbekistan',
+                    btn_history: 'Our History',
+                    daily_fact_title: 'Historical Fact of the Day',
+                    stat_years: 'Years of history',
+                    stat_regions: 'Regions',
+                    stat_pop: 'Population',
+                    tag_history: 'Glorious past',
+                    title_history: 'Our Great History',
+                    desc_history: 'From ancient Sogdiana and Khwarazm to the Timurid Renaissance and New Uzbekistan.',
+                    tag_ancestors: 'Pillars of world civilization',
+                    title_ancestors: 'Our Great Ancestors',
+                    desc_ancestors: 'Commanders, thinkers, and encyclopedic scholars who left an indelible mark on human history.',
+                    tag_places: 'Unique land',
+                    title_places: 'Beautiful Places of Uzbekistan',
+                    desc_places: 'From turquoise-domed ancient cities to majestic mountains and modern landmarks.',
+                    filter_all: 'All',
+                    filter_historic: 'Historic Cities',
+                    filter_modern: 'Modern',
+                    filter_nature: 'Nature',
+                    tag_values: 'Spiritual treasure',
+                    title_values: 'Our National Values',
+                    desc_values: 'Centuries-old traditions of hospitality, mutual respect, neighborhood unity, and kindness.',
+                    tag_cuisine: 'Eastern flavor',
+                    title_cuisine: 'Uzbek National Cuisine',
+                    desc_cuisine: 'From UNESCO-listed plov to tandoor samsa, manti, and hand-pulled lagman.',
+                    tag_arts: 'Fine craftsmanship',
+                    title_arts: 'National Art & Crafts',
+                    desc_arts: 'Rainbow-hued atlas silk, Rishtan ceramics, embroidery, Shashmaqom melodies, and national dance.',
+                    tag_ach: 'Modern progress',
+                    title_ach: 'Achievements of Uzbekistan',
+                    desc_ach: 'Olympic and world victories, IT and digital growth, academic excellence, and green energy.',
+                    tag_map: '14 regions — one homeland',
+                    title_map: 'Interactive Map of Uzbekistan',
+                    desc_map: 'Select a region on the map or pill below to explore regional details.',
+                    reg_center_lbl: 'Capital:',
+                    reg_area_lbl: 'Area:',
+                    reg_famous_lbl: 'Famous landmarks:',
+                    tag_gal: 'Photo highlights',
+                    title_gal: 'Gallery of Uzbekistan’s Beauty',
+                    desc_gal: 'Click any photo to view it in full-screen lightbox mode.',
+                    tag_quiz: 'Test your knowledge',
+                    title_quiz: 'How well do you know Uzbekistan?',
+                    desc_quiz: 'Answer 5 questions and check your score!',
+                    btn_next: 'Next Question',
+                    tag_contact: 'Get in touch',
+                    title_contact: 'Contact Us',
+                    desc_contact: 'Share your impressions, travel stories, or partnership ideas.',
+                    contact_card_title: '“MEN O‘ZBEGIM” Cultural Portal',
+                    contact_card_desc: 'An interactive platform celebrating our national heritage, history, and modern achievements.',
+                    lbl_name: 'Your Name',
+                    lbl_email: 'Email Address',
+                    lbl_subject: 'Subject',
+                    lbl_msg: 'Your Message',
+                    btn_send: 'Send Message',
+                    rights: 'All rights reserved.',
+                    details_btn: 'Details',
+                    fav_empty: 'Your favorites list is empty. Click the heart icon on any card to save it.'
+                }
+            };
+
+            const DAILY_FACTS = {
+                uz: [
+                    'O‘zbekiston dunyoda ikki marta dengizga chiqish imkoniyati bo‘lmagan (double landlocked) atigi ikki davlatdan biridir (ikkinchisi — Lixtenshteyn).',
+                    'Mirzo Ulug‘bek XV asrda Samarqandda qurgan rasadxona yordamida yulduzli osmon katalogini tuzgan va yil uzunligini soniyalargacha aniqlikda hisoblagan.',
+                    'Muhammad al-Xorazmiy asarlari orqali fanga “algoritm” va “algebra” tushunchalari kirib kelgan.',
+                    'Samarqand, Buxoro va Xiva shaharlari Buyuk Ipak yo‘lining eng muhim madaniy va savdo chorrahalari bo‘lgan.'
+                ],
+                en: [
+                    'Uzbekistan is one of only two double-landlocked countries in the world (the other is Liechtenstein).',
+                    'In the 15th century, Mirzo Ulugbek built an observatory in Samarkand and calculated the sidereal year with remarkable accuracy.',
+                    'The terms “algorithm” and “algebra” originate from the groundbreaking works of Muhammad al-Khwarizmi.',
+                    'Samarkand, Bukhara, and Khiva served as vital crossroads of trade, science, and art along the Great Silk Road.'
+                ]
+            };
+
+            const TIMELINE_DATA = [
+                {
+                    period: { uz: 'Mil. avv. VI–IV asrlar', en: '6th–4th Centuries BCE' },
+                    title: { uz: 'Qadimgi Sivilizatsiyalar: So‘g‘diyona, Baqtriya va Xorazm', en: 'Ancient Civilizations: Sogdiana, Bactria & Khwarazm' },
+                    desc: { uz: 'Markaziy Osiyoda ilk shaharsozlik madaniyati, sug‘orish kanallari va karvon yo‘llari shakllangan davr. Afrosiyob va Tuproqqal’a kabi maskanlar shu davr xotirasidir.', en: 'Early urban culture, irrigation systems, and trade routes flourished in Central Asia, leaving landmarks like Afrasiab and Toprak-Kala.' }
+                },
+                {
+                    period: { uz: 'IX–XII asrlar', en: '9th–12th Centuries' },
+                    title: { uz: 'Birinchi Sharq Renessansi', en: 'First Eastern Renaissance' },
+                    desc: { uz: 'Al-Xorazmiy, Al-Beruniy, Ibn Sino, Al-Farg‘oniy va Imom al-Buxoriy kabi allomalar matematika, astronomiya, tibbiyot va hadis ilmlarida jahon tamadduniga asos soldilar.', en: 'Scholars such as Al-Khwarizmi, Al-Biruni, Ibn Sina, Al-Farghani, and Imam al-Bukhari shaped world science and thought.' }
+                },
+                {
+                    period: { uz: 'XIV–XV asrlar', en: '14th–15th Centuries' },
+                    title: { uz: 'Amir Temur Saltanati va Ikkinchi Renessans', en: 'Timurid Empire & Second Renaissance' },
+                    desc: { uz: 'Sohibqiron Amir Temur qudratli davlat barpo etdi. Samarqand ilm-fan, me’morchilik va san’at markaziga aylandi; Mirzo Ulug‘bek va Alisher Navoiy merosi kamolga yetdi.', en: 'Amir Timur established a powerful state with Samarkand as a center of architecture and culture alongside Mirzo Ulugbek and Alisher Navoi.' }
+                },
+                {
+                    period: { uz: '1991-yil – Bugungi kun', en: '1991 – Present' },
+                    title: { uz: 'Mustaqillik va Yangi O‘zbekiston', en: 'Independence & New Uzbekistan' },
+                    desc: { uz: 'Mustaqil taraqqiyot yo‘lida milliy qadriyatlar tiklandi; bugun raqamli transformatsiya, yashil energetika, yoshlar ta’limi va Uchinchi Renessans poydevori yaratilmoqda.', en: 'National heritage flourished after independence, accompanied today by digital growth, green energy, youth education, and the Third Renaissance.' }
+                }
+            ];
+
+            const ANCESTORS_DATA = [
+                {
+                    id: 'anc-temur',
+                    name: { uz: 'Amir Temur (1336–1405)', en: 'Amir Timur (1336–1405)' },
+                    role: { uz: 'Buyuk sarkarda va davlat arbobi', en: 'Great commander & statesman' },
+                    image: 'https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=900&q=80',
+                    bio: { uz: 'Kuch — adolatdadir degan ulug‘ tamoyil asosida markazlashgan davlat tuzgan, ilm-fan, hunarmandchilik va obodonchilikka homiylik qilgan buyuk Sohibqiron.', en: 'Guided by “Strength is in justice,” Amir Timur built a centralized state and patronized science, crafts, and urban renewal.' }
+                },
+                {
+                    id: 'anc-navoiy',
+                    name: { uz: 'Alisher Navoiy (1441–1501)', en: 'Alisher Navoi (1441–1501)' },
+                    role: { uz: 'So‘z mulkining sultoni, mutafakkir', en: 'Sultan of the Turkic word & thinker' },
+                    image: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=80',
+                    bio: { uz: '“Xamsa” dostonlari va o‘zbek adabiy tilining rivojiga qo‘shgan beqiyos hissasi bilan jahon adabiyoti tarixida alohida o‘rin tutgan ulug‘ shoir va davlat arbobi.', en: 'Renowned for his “Khamsa” quintet and elevating the Uzbek literary language to new artistic heights.' }
+                },
+                {
+                    id: 'anc-ulugbek',
+                    name: { uz: 'Mirzo Ulug‘bek (1394–1449)', en: 'Mirzo Ulugbek (1394–1449)' },
+                    role: { uz: 'Buyuk astronom va munajjim', en: 'Renowned astronomer & mathematician' },
+                    image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=80',
+                    bio: { uz: 'Samarqandda ulkan rasadxona bunyod etib, “Ziji jadidi Ko‘ragoniy” astronomik jadvalini yaratgan va yulduzlar olamini ilmiy tadqiq etgan olim.', en: 'Built the Samarkand observatory and compiled the Zij-i Sultani astronomical catalog with extraordinary precision.' }
+                },
+                {
+                    id: 'anc-xorazmiy',
+                    name: { uz: 'Muhammad al-Xorazmiy (783–850)', en: 'Muhammad al-Khwarizmi (783–850)' },
+                    role: { uz: 'Algebra va algoritm asoschisi', en: 'Founder of algebra & algorithms' },
+                    image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=900&q=80',
+                    bio: { uz: 'Matematika va informatika fanlarining tamal toshini qo‘ygan buyuk alloma; uning nomi “algoritm” so‘zida abadiylashgan.', en: 'Pioneered algebra and positional arithmetic; the word “algorithm” derives from his Latinized name.' }
+                },
+                {
+                    id: 'anc-ibn-sino',
+                    name: { uz: 'Abu Ali ibn Sino (980–1037)', en: 'Abu Ali ibn Sina (980–1037)' },
+                    role: { uz: 'Tibbiyot sultoni va qomusiy olim', en: 'Prince of physicians & polymath' },
+                    image: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=900&q=80',
+                    bio: { uz: 'Buxoro zaminida voyaga yetgan; “Tib qonunlari” asari asrlar davomida Sharq va G‘arb tibbiyotida asosiy manba bo‘lib xizmat qilgan.', en: 'His “The Canon of Medicine” served for centuries as a foundational medical text across both East and West.' }
+                },
+                {
+                    id: 'anc-beruniy',
+                    name: { uz: 'Abu Rayhon Beruniy (973–1048)', en: 'Abu Rayhan Biruni (973–1048)' },
+                    role: { uz: 'Geodeziya, tarix va tabiatshunos olim', en: 'Scholar of geodesy, history & sciences' },
+                    image: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80',
+                    bio: { uz: 'Xorazmda tug‘ilgan qomusiy olim; yer radiusini aniqlash, geodeziya, mineralogiya va qiyosiy tarixshunoslikda bebaho asarlar yaratgan.', en: 'Made lasting contributions to geodesy, astronomy, mineralogy, and comparative cultural history.' }
+                }
+            ];
+
+            const PLACES_DATA = [
+                {
+                    id: 'pl-samarkand',
+                    category: 'historic',
+                    badge: { uz: 'Tarixiy shahar', en: 'Historic City' },
+                    title: { uz: 'Samarqand — Registon maydoni', en: 'Samarkand — Registan Square' },
+                    image: 'https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?auto=format&fit=crop&w=900&q=80',
+                    desc: { uz: 'Mirzo Ulug‘bek, Sherdor va Tillakori madrasalari bilan mashhur, YUNESKO merosiga kirgan afsonaviy shahar.', en: 'Famed for Registan Square’s three madrasahs and centuries of Silk Road heritage.' }
+                },
+                {
+                    id: 'pl-bukhara',
+                    category: 'historic',
+                    badge: { uz: 'Tarixiy shahar', en: 'Historic City' },
+                    title: { uz: 'Buxoro — Poi Kalon majmuasi', en: 'Bukhara — Poi Kalyan Complex' },
+                    image: 'https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=900&q=80',
+                    desc: { uz: 'Ming yillik tarixga ega muqaddas shahar; Kalon minorasi, Ark qo‘rg‘oni va Labi Hovuz majmuasi bilan e’tiborni tortadi.', en: 'Ancient city of domes, courtyards, and learning featuring the Kalyan Minaret and Ark fortress.' }
+                },
+                {
+                    id: 'pl-khiva',
+                    category: 'historic',
+                    badge: { uz: 'Tarixiy shahar', en: 'Historic City' },
+                    title: { uz: 'Xiva — Ichan Qal’a', en: 'Khiva — Itchan Kala' },
+                    image: 'https://images.unsplash.com/photo-1624395213043-fa2e123b2656?auto=format&fit=crop&w=900&q=80',
+                    desc: { uz: 'Ochiq osmon ostidagi haqiqiy muzey-shahar; qadimiy devorlari, Kalta Minor va Tosh Hovli saroyi bilan mashhur.', en: 'Walled inner town preserving traditional mudbrick architecture, minarets, and palaces.' }
+                },
+                {
+                    id: 'pl-tashkent',
+                    category: 'modern',
+                    badge: { uz: 'Zamonaviy poytaxt', en: 'Modern Capital' },
+                    title: { uz: 'Toshkent — Zamonaviy Megapolis', en: 'Tashkent — Modern Metropolis' },
+                    image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80',
+                    desc: { uz: 'Keng shoh ko‘chalar, zamonaviy ishbilarmonlik markazlari, bog‘lar va qadimiy madrasa hamda masjidlar uyg‘unlashgan shahar.', en: 'A vibrant capital blending wide avenues, modern architecture, green parks, and historic landmarks.' }
+                },
+                {
+                    id: 'pl-chimgan',
+                    category: 'nature',
+                    badge: { uz: 'Tabiat', en: 'Nature' },
+                    title: { uz: 'Chimyoni va Chorvoq tog‘lari', en: 'Chimgan & Charvak Mountains' },
+                    image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80',
+                    desc: { uz: 'Toshkent viloyatidagi musaffo havoli tog‘ cho‘qqilari va zilol suvli Chorvoq suv ombori tabiat ixlosmandlari maskanidir.', en: 'Crisp mountain air, hiking trails, and turquoise waters near Tashkent.' }
+                },
+                {
+                    id: 'pl-zaamin',
+                    category: 'nature',
+                    badge: { uz: 'Tabiat', en: 'Nature' },
+                    title: { uz: 'Zomin archazorlari va tog‘lari', en: 'Zaamin Juniper Forests & Peaks' },
+                    image: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=80',
+                    desc: { uz: 'Jizzax viloyatidagi xushbo‘y archazorlar, so‘lim vodiylar va sof tabiat bilan ajralib turuvchi ekoturizm hududi.', en: 'Aromatic juniper forests and scenic mountain landscapes in Jizzakh region.' }
+                }
+            ];
+
+            const VALUES_DATA = [
+                {
+                    icon: 'fa-mug-hot',
+                    color: 'text-[#0099B5]',
+                    title: { uz: 'Mehmondo‘stlik va Choyxona', en: 'Hospitality & Teahouse Culture' },
+                    desc: { uz: 'O‘zbek xonadonida mehmon eng aziz zot sanaladi; dasturxon, issiq non va choy atrofidagi samimiy suhbatlar qadrlanadi.', en: 'Guests are welcomed warmly with bread, tea, and generous tables rooted in centuries of tradition.' }
+                },
+                {
+                    icon: 'fa-people-roof',
+                    color: 'text-[#1EB53A]',
+                    title: { uz: 'Mahalla va Hashar', en: 'Mahalla & Hashar Solidarity' },
+                    desc: { uz: 'Mahalla hamjihatligi va hashar an’anasi yordamida el-yurt ishlari, obodonchilik va xayriya tadbirlarida birlashiladi.', en: 'Community spirit shines through mahalla gatherings and collective hashar initiatives.' }
+                },
+                {
+                    icon: 'fa-shirt',
+                    color: 'text-[#D4AF37]',
+                    title: { uz: 'Milliy Libos va Do‘ppi', en: 'National Attire & Doppi' },
+                    desc: { uz: 'Chust va Marg‘ilon do‘ppilari, zarbof choponlar va atlas-adras liboslar milliy o‘zlik hamda nafosat timsolidir.', en: 'Embroidered doppi caps, chapans, and vibrant silks celebrate artistic identity.' }
+                },
+                {
+                    icon: 'fa-seedling',
+                    color: 'text-[#CE1126]',
+                    title: { uz: 'Navro‘z va Kattalarga Hurmat', en: 'Navruz & Respect for Elders' },
+                    desc: { uz: 'Navro‘z bayramida bahor va yangilanish nishonlanadi, oqsoqollar va ustozlarga alohida ehtirom ko‘rsatiladi.', en: 'Spring renewal at Navruz and deep respect for elders and teachers anchor family values.' }
+                }
+            ];
+
+            const CUISINE_DATA = [
+                {
+                    id: 'food-plov',
+                    name: { uz: 'O‘zbek Palovi (Osh)', en: 'Uzbek Plov (Osh)' },
+                    tag: { uz: 'Milliy faxr', en: 'Signature Dish' },
+                    image: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=80',
+                    desc: { uz: 'Guruch, go‘sht, sabzi, piyoz va ziravorlar uyg‘unligida tayyorlanadigan, har bir viloyatda o‘ziga xos usulda pishiriladigan sevimli taom.', en: 'Fragrant rice cooked with meat, carrots, onions, and spices, celebrated with regional variations across Uzbekistan.' }
+                },
+                {
+                    id: 'food-somsa',
+                    name: { uz: 'Tandir Somsa', en: 'Tandoor Samsa' },
+                    tag: { uz: 'Tandir lazzati', en: 'Baked Pastry' },
+                    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=80',
+                    desc: { uz: 'Qatlama yoki oddiy xamir ichiga maydalangan go‘sht va piyoz solinib, qizigan tandirda oltin tusga kirguncha pishiriladi.', en: 'Flaky or crisp pastry filled with seasoned meat and onions, baked golden inside a clay tandoor.' }
+                },
+                {
+                    id: 'food-lagman',
+                    name: { uz: 'Lag‘mon', en: 'Lagman' },
+                    tag: { uz: 'Cho‘zma xamir', en: 'Hand-Pulled Noodles' },
+                    image: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=80',
+                    desc: { uz: 'Qo‘lda cho‘zilgan uzun ugra, sersuv sabzavotli va go‘shtli qaylasi bilan to‘yimli hamda xushbo‘y milliy taom.', en: 'Hand-pulled noodles served with a rich, savory broth of tender meat and seasonal vegetables.' }
+                },
+                {
+                    id: 'food-manti',
+                    name: { uz: 'Manti', en: 'Manti' },
+                    tag: { uz: 'Bug‘da pishirilgan', en: 'Steamed Dumplings' },
+                    image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=900&q=80',
+                    desc: { uz: 'Yupqa xamirga solingan go‘sht (ba’zan qovoq qo‘shilgan) qiymasi qasqonda bug‘da pishiriladi va qaymoq yoki ko‘katlar bilan tortiladi.', en: 'Tender steamed dumplings filled with spiced meat—often paired with pumpkin—and topped with sour cream or herbs.' }
+                },
+                {
+                    id: 'food-norin',
+                    name: { uz: 'Norin', en: 'Norin' },
+                    tag: { uz: 'An’anaviy taom', en: 'Traditional Delicacy' },
+                    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80',
+                    desc: { uz: 'Mayda to‘g‘ralgan qaynatilgan xamir va mayin go‘sht aralashmasidan tayyorlanadigan qadimiy, o‘ziga xos o‘zbek taomi.', en: 'Finely cut boiled dough tossed with tender meat and spices, served with warm broth on the side.' }
+                },
+                {
+                    id: 'food-shashlik',
+                    name: { uz: 'Kabob (Shashlik)', en: 'Shashlik (Skewered Kebab)' },
+                    tag: { uz: 'Cho‘g‘da pishirilgan', en: 'Charcoal Grilled' },
+                    image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80',
+                    desc: { uz: 'Maxsus marinadlangan go‘sht bo‘laklari sixga tortilib, tabiiy cho‘g‘da pishiriladi va piyoz hamda ko‘katlar bilan dasturxonga tortiladi.', en: 'Marinated cuts of meat grilled over glowing embers and served with sliced onions and fresh herbs.' }
+                }
+            ];
+
+            const ARTS_DATA = [
+                {
+                    id: 'art-atlas',
+                    title: { uz: 'Xonatlas va Adras', en: 'Khan-Atlas & Adras Silk' },
+                    image: 'https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=900&q=80',
+                    desc: { uz: 'Abrbandi usulida bo‘yalgan tabiiy ipak va yarim ipak matolar — Marg‘ilon ustalarining jahonga mashhur san’ati.', en: 'Vibrant ikat-dyed silk and cotton-silk textiles crafted by master weavers of the Fergana Valley.' }
+                },
+                {
+                    id: 'art-ceramics',
+                    title: { uz: 'Rishton Kulolchiligi', en: 'Rishtan Ceramics' },
+                    image: 'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=900&q=80',
+                    desc: { uz: 'Moviy va feruza “ishkor” sirli sopol buyumlari, nozik geometrik va o‘simliksimon naqshlari bilan tanilgan.', en: 'Famous for cobalt and turquoise “ishkor” glaze pottery adorned with delicate geometric and floral motifs.' }
+                },
+                {
+                    id: 'art-music',
+                    title: { uz: 'Shashmaqom va Milliy Raqs', en: 'Shashmaqom & National Dance' },
+                    image: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80',
+                    desc: { uz: 'Mumtoz Shashmaqom maqomlari, doira sadolari hamda Xorazm, Buxoro va Farg‘ona raqs maktablarining jozibasi.', en: 'Classical Shashmaqom suites, doira rhythms, and expressive regional dance traditions.' }
+                }
+            ];
+
+            const ACHIEVEMENTS_DATA = [
+                {
+                    badge: { uz: 'Sport & Shaxmat', en: 'Sports & Chess' },
+                    color: 'bg-amber-400/20 text-amber-400',
+                    title: { uz: 'Olimpiya va Jahon Zafarlari', en: 'Olympic & Chess Triumphs' },
+                    desc: { uz: 'Boks, dzyudo, taekvondo, erkin kurash va shaxmat bo‘yicha yosh sportchi va grossmeysterlarimiz xalqaro arenalarda bayrog‘imizni yuksakka ko‘tarmoqda.', en: 'Uzbek athletes and chess grandmasters continue to shine across Olympic and international championships.' }
+                },
+                {
+                    badge: { uz: 'IT & Raqamli iqtisodiyot', en: 'IT & Digital Economy' },
+                    color: 'bg-cyan-400/20 text-cyan-300',
+                    title: { uz: 'IT Park va Dasturchilar Avlodi', en: 'IT Park & Tech Talent' },
+                    desc: { uz: 'Zamonaviy IT-markazlar, startap ekotizimi va raqamli xizmatlar eksportining kengayishi yoshlar uchun yangi imkoniyatlar yaratmoqda.', en: 'Expanding tech hubs, startup initiatives, and digital service exports empower a new generation of specialists.' }
+                },
+                {
+                    badge: { uz: 'Ilm-fan & Ta’lim', en: 'Science & Education' },
+                    color: 'bg-emerald-400/20 text-emerald-300',
+                    title: { uz: 'Xalqaro Fan Olimpiadalari', en: 'International Olympiads' },
+                    desc: { uz: 'Matematika, fizika, kimyo va informatika yo‘nalishlarida o‘quvchi va talabalarimiz nufuzli xalqaro olimpiadalarda sovrinli o‘rinlarni egallamoqda.', en: 'Students consistently earn medals at global competitions in mathematics, physics, chemistry, and informatics.' }
+                },
+                {
+                    badge: { uz: 'Yashil Energiya & Turizm', en: 'Green Energy & Tourism' },
+                    color: 'bg-rose-400/20 text-rose-300',
+                    title: { uz: 'Quyosh Stansiyalari va Sayyohlik', en: 'Solar Power & Tourism Growth' },
+                    desc: { uz: 'Yirik quyosh va shamol elektr quvvatlari ishga tushirilmoqda, mamlakatimiz esa dunyo sayyohlari uchun eng jozibador yo‘nalishlardan biriga aylanmoqda.', en: 'Utility-scale solar and wind projects alongside growing international tourism mark a dynamic modern chapter.' }
+                }
+            ];
+
+            const REGIONS_DATA = {
+                qoraqalpogiston: {
+                    badge: { uz: 'Avtonom Respublika', en: 'Autonomous Republic' },
+                    name: { uz: 'Qoraqalpog‘iston Respublikasi', en: 'Republic of Karakalpakstan' },
+                    desc: { uz: 'O‘zbekistonning shimoli-g‘arbidagi eng yirik hudud; Orolbo‘yi tabiat manzaralari, Ustyurt platosi va Savitskiy nomidagi san’at muzeyi bilan mashhur.', en: 'Largest region in northwest Uzbekistan, known for the Aral Sea basin, Ustyurt plateau, and the Savitsky Art Museum.' },
+                    center: { uz: 'Nukus', en: 'Nukus' },
+                    area: '166,600 km²',
+                    famous: { uz: 'Savitskiy muzeyi, Mo‘ynoq, Tuproqqal’a', en: 'Savitsky Museum, Moynaq, Toprak-Kala' }
+                },
+                xorazm: {
+                    badge: { uz: 'Viloyat', en: 'Region' },
+                    name: { uz: 'Xorazm viloyati', en: 'Khorezm Region' },
+                    desc: { uz: 'Qadimiy Xorazm vohasi; markazi Xiva shahridagi Ichan Qal’a tarixiy yodgorliklari bilan dunyoga tanilgan.', en: 'Historic oasis along the lower Amu Darya, home to the UNESCO-listed Itchan Kala in Khiva.' },
+                    center: { uz: 'Urganch', en: 'Urgench' },
+                    area: '6,300 km²',
+                    famous: { uz: 'Ichan Qal’a, Kalta Minor, Xorazm raqsi', en: 'Itchan Kala, Kalta Minor, Khorezm dance' }
+                },
+                navoiy: {
+                    badge: { uz: 'Viloyat', en: 'Region' },
+                    name: { uz: 'Navoiy viloyati', en: 'Navoi Region' },
+                    desc: { uz: 'Keng Qizilqum kengliklari, sanoat salohiyati hamda Sarmishsoy petrogliflari va Aydarko‘l tabiati bilan ajralib turadi.', en: 'Spanning vast Kyzylkum landscapes, industrial hubs, Sarmishsay petroglyphs, and Aidarkul lake.' },
+                    center: { uz: 'Navoiy', en: 'Navoi' },
+                    area: '111,000 km²',
+                    famous: { uz: 'Sarmishsoy, Aydarko‘l, Nurota tog‘lari', en: 'Sarmishsay, Aidarkul, Nurata mountains' }
+                },
+                buxoro: {
+                    badge: { uz: 'Viloyat', en: 'Region' },
+                    name: { uz: 'Buxoro viloyati', en: 'Bukhara Region' },
+                    desc: { uz: 'Sharqning eng qadimiy madaniy va ilmiy markazlaridan biri; 140 dan ortiq me’moriy obidaga ega.', en: 'One of Central Asia’s oldest cultural and scholarly centers with over 140 architectural monuments.' },
+                    center: { uz: 'Buxoro', en: 'Bukhara' },
+                    area: '40,300 km²',
+                    famous: { uz: 'Poi Kalon, Ark qo‘rg‘oni, Labi Hovuz', en: 'Poi Kalyan, Ark of Bukhara, Lyabi-Hauz' }
+                },
+                samarqand: {
+                    badge: { uz: 'Viloyat', en: 'Region' },
+                    name: { uz: 'Samarqand viloyati', en: 'Samarkand Region' },
+                    desc: { uz: 'Buyuk Ipak yo‘lining durdonasi; Registon ansambli, Shohi Zinda, Gur Amir va Ulug‘bek rasadxonasi bilan mashhur.', en: 'Jewel of the Silk Road, celebrated for Registan Square, Shah-i-Zinda, Gur-e-Amir, and Ulugbek Observatory.' },
+                    center: { uz: 'Samarqand', en: 'Samarkand' },
+                    area: '16,770 km²',
+                    famous: { uz: 'Registon, Shohi Zinda, Ulug‘bek rasadxonasi', en: 'Registan, Shah-i-Zinda, Ulugbek Observatory' }
+                },
+                qashqadaryo: {
+                    badge: { uz: 'Viloyat', en: 'Region' },
+                    name: { uz: 'Qashqadaryo viloyati', en: 'Kashkadarya Region' },
+                    desc: { uz: 'Amir Temur vatani — Shahrisabz shahri, Oqsaroy qoldiqlari va Hisor tog‘ etaklari bilan boy hudud.', en: 'Home to Shahrisabz, birthplace of Amir Timur, featuring Ak-Saray remnants and Hisar mountain vistas.' },
+                    center: { uz: 'Qarshi', en: 'Karshi' },
+                    area: '28,570 km²',
+                    famous: { uz: 'Shahrisabz, Oqsaroy, Hisor qo‘riqxonasi', en: 'Shahrisabz, Ak-Saray, Hisar Reserve' }
+                },
+                surxondaryo: {
+                    badge: { uz: 'Viloyat', en: 'Region' },
+                    name: { uz: 'Surxondaryo viloyati', en: 'Surkhandarya Region' },
+                    desc: { uz: 'O‘zbekistonning eng janubiy, issiq iqlimli va qadimiy arxeologik yodgorliklarga boy viloyati.', en: 'Uzbekistan’s southernmost region with warm climate, subtropical fruits, and ancient archaeological sites.' },
+                    center: { uz: 'Termiz', en: 'Termez' },
+                    area: '20,100 km²',
+                    famous: { uz: 'Fayoztepa, Sultan Saodat, Boysun', en: 'Fayaz Tepe, Sultan Saodat, Boysun' }
+                },
+                jizzax: {
+                    badge: { uz: 'Viloyat', en: 'Region' },
+                    name: { uz: 'Jizzax viloyati', en: 'Jizzakh Region' },
+                    desc: { uz: 'Zomin tog‘lari, archazorlari va go‘zal tabiat maskanlari bilan sayyohlarni o‘ziga jalb etuvchi hudud.', en: 'Known for Zaamin mountain resorts, juniper forests, and scenic highlands.' },
+                    center: { uz: 'Jizzax', en: 'Jizzakh' },
+                    area: '21,200 km²',
+                    famous: { uz: 'Zomin tog‘lari, Arnasoy ko‘llari', en: 'Zaamin Mountains, Arnasay Lakes' }
+                },
+                sirdaryo: {
+                    badge: { uz: 'Viloyat', en: 'Region' },
+                    name: { uz: 'Sirdaryo viloyati', en: 'Syrdarya Region' },
+                    desc: { uz: 'Sirdaryo bo‘yida joylashgan, qishloq xo‘jaligi va logistika yo‘nalishlarida rivojlanayotgan hudud.', en: 'Located along the Syrdarya river, known for agriculture, textiles, and transport links.' },
+                    center: { uz: 'Guliston', en: 'Gulistan' },
+                    area: '4,280 km²',
+                    famous: { uz: 'Sirdaryo sohillari, Guliston', en: 'Syrdarya banks, Gulistan' }
+                },
+                toshkent_vil: {
+                    badge: { uz: 'Viloyat', en: 'Region' },
+                    name: { uz: 'Toshkent viloyati', en: 'Tashkent Region' },
+                    desc: { uz: 'Chimyon cho‘qqilari, Chorvoq suv ombori va sanoat hamda ekoturizm markazlari bilan mashhur.', en: 'Renowned for Chimgan peaks, Charvak reservoir, mountain resorts, and industrial hubs.' },
+                    center: { uz: 'Nurafshon', en: 'Nurafshon' },
+                    area: '15,250 km²',
+                    famous: { uz: 'Chorvoq, Chimyon, Parkent', en: 'Charvak, Chimgan, Parkent' }
+                },
+                toshkent_sh: {
+                    badge: { uz: 'Poytaxt shahar', en: 'Capital City' },
+                    name: { uz: 'Toshkent shahri', en: 'Tashkent City' },
+                    desc: { uz: 'O‘zbekiston Respublikasining poytaxti — yirik madaniy, iqtisodiy, ilmiy va diplomatik markaz.', en: 'Capital of Uzbekistan—a dynamic hub of culture, commerce, education, and modern architecture.' },
+                    center: { uz: 'Toshkent', en: 'Tashkent' },
+                    area: '435 km²',
+                    famous: { uz: 'Amir Temur xiyoboni, Chorsu, Magic City', en: 'Amir Timur Square, Chorsu Bazaar, Tashkent City' }
+                },
+                namangan: {
+                    badge: { uz: 'Viloyat', en: 'Region' },
+                    name: { uz: 'Namangan viloyati', en: 'Namangan Region' },
+                    desc: { uz: 'Farg‘ona vodiysining shimolida joylashgan; gullar festivali, Chust pichoqlari va bog‘lari bilan tanilgan.', en: 'Located in northern Fergana Valley, famous for its flower festival, Chust knives, and orchards.' },
+                    center: { uz: 'Namangan', en: 'Namangan' },
+                    area: '7,440 km²',
+                    famous: { uz: 'Gullar festivali, Chust, Pop', en: 'Flower Festival, Chust, Pop' }
+                },
+                fargona: {
+                    badge: { uz: 'Viloyat', en: 'Region' },
+                    name: { uz: 'Farg‘ona viloyati', en: 'Fergana Region' },
+                    desc: { uz: 'Marg‘ilon atlasi, Rishton kulolchiligi va Qo‘qon xonligi tarixiy merosi bilan mashhur vodiy viloyati.', en: 'Celebrated for Margilan silk atlas, Rishtan ceramics, and Kokand’s historical heritage.' },
+                    center: { uz: 'Farg‘ona', en: 'Fergana' },
+                    area: '6,760 km²',
+                    famous: { uz: 'Marg‘ilon, Rishton, Qo‘qon', en: 'Margilan, Rishtan, Kokand' }
+                },
+                andijon: {
+                    badge: { uz: 'Viloyat', en: 'Region' },
+                    name: { uz: 'Andijon viloyati', en: 'Andijan Region' },
+                    desc: { uz: 'Zahiriddin Muhammad Bobur vatani; mehnatsevarlik, hunarmandchilik va avtomobilsozlik markazi.', en: 'Birthplace of Zahiriddin Muhammad Babur, known for craftsmanship, hospitality, and automotive industry.' },
+                    center: { uz: 'Andijon', en: 'Andijan' },
+                    area: '4,240 km²',
+                    famous: { uz: 'Bobur bog‘i, Xonobod, Bog‘ishamol', en: 'Babur Park, Khanabad, Bogishamol' }
+                }
+            };
+
+            const GALLERY_DATA = [
+                {
+                    src: 'https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?auto=format&fit=crop&w=1200&q=85',
+                    caption: { uz: 'Samarqand — Registon maydoni', en: 'Samarkand — Registan Square' }
+                },
+                {
+                    src: 'https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1200&q=85',
+                    caption: { uz: 'Buxoro — Tarixiy me’morchilik', en: 'Bukhara — Historic Architecture' }
+                },
+                {
+                    src: 'https://images.unsplash.com/photo-1624395213043-fa2e123b2656?auto=format&fit=crop&w=1200&q=85',
+                    caption: { uz: 'Xiva — Qadimiy minora va devorlar', en: 'Khiva — Ancient Minaret & Walls' }
+                },
+                {
+                    src: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=1200&q=85',
+                    caption: { uz: 'O‘zbek milliy palovi', en: 'Traditional Uzbek Plov' }
+                },
+                {
+                    src: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85',
+                    caption: { uz: 'O‘zbekistonning go‘zal tog‘ manzaralari', en: 'Scenic Mountain Landscapes of Uzbekistan' }
+                },
+                {
+                    src: 'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=1200&q=85',
+                    caption: { uz: 'Milliy kulolchilik va hunarmandchilik', en: 'National Ceramics & Craftsmanship' }
+                }
+            ];
+
+            const QUIZ_DATA = [
+                {
+                    q: { uz: 'Registon maydoni qaysi shaharda joylashgan?', en: 'In which city is Registan Square located?' },
+                    options: { uz: ['Samarqand', 'Xiva', 'Namangan', 'Termiz'], en: ['Samarkand', 'Khiva', 'Namangan', 'Termez'] },
+                    correct: 0,
+                    explain: { uz: 'Registon maydoni Samarqand shahrining yuragi hisoblanadi.', en: 'Registan Square is located in the heart of Samarkand.' }
+                },
+                {
+                    q: { uz: '“Algebra” va “algoritm” so‘zlari qaysi buyuk alloma nomi bilan bog‘liq?', en: 'Which great scholar is connected to the origins of “algebra” and “algorithm”?' },
+                    options: { uz: ['Mirzo Ulug‘bek', 'Muhammad al-Xorazmiy', 'Alisher Navoiy', 'Zahiriddin Bobur'], en: ['Mirzo Ulugbek', 'Muhammad al-Khwarizmi', 'Alisher Navoi', 'Zahiriddin Babur'] },
+                    correct: 1,
+                    explain: { uz: 'Buyuk matematik va astronom Muhammad al-Xorazmiy asarlari bilan bog‘liq.', en: 'Rooted in the mathematical works of Muhammad al-Khwarizmi.' }
+                },
+                {
+                    q: { uz: 'O‘zbekistonda nechta viloyat mavjud (Qoraqalpog‘iston Respublikasi va Toshkent shahri bilan birga)?', en: 'How many total administrative regions (including Karakalpakstan and Tashkent city) does Uzbekistan have?' },
+                    options: { uz: ['12 ta', '13 ta', '14 ta', '15 ta'], en: ['12', '13', '14', '15'] },
+                    correct: 2,
+                    explain: { uz: 'O‘zbekistonda 12 ta viloyat, Qoraqalpog‘iston Respublikasi va Toshkent shahri — jami 14 ta hudud bor.', en: 'Uzbekistan comprises 12 regions, the Republic of Karakalpakstan, and Tashkent city — 14 in total.' }
+                },
+                {
+                    q: { uz: 'Ichan Qal’a tarixiy majmuasi qaysi shaharda joylashgan?', en: 'Where is the historic Itchan Kala complex located?' },
+                    options: { uz: ['Buxoro', 'Xiva', 'Qarshi', 'Andijon'], en: ['Bukhara', 'Khiva', 'Karshi', 'Andijan'] },
+                    correct: 1,
+                    explain: { uz: 'Ichan Qal’a Xiva shahrining ichki qal’a qismi hisoblanadi.', en: 'Itchan Kala is the historic inner town of Khiva.' }
+                },
+                {
+                    q: { uz: '“Xamsa” dostonini yaratgan buyuk shoir va mutafakkir kim?', en: 'Who authored the five-poem masterpiece “Khamsa” in Uzbek literature?' },
+                    options: { uz: ['Alisher Navoiy', 'Imom al-Buxoriy', 'Abu Rayhon Beruniy', 'Ibn Sino'], en: ['Alisher Navoi', 'Imam al-Bukhari', 'Abu Rayhan Biruni', 'Ibn Sina'] },
+                    correct: 0,
+                    explain: { uz: 'Alisher Navoiy turkiy adabiyotda ilk bor “Xamsa” yaratgan buyuk mutafakkirdir.', en: 'Alisher Navoi composed the first “Khamsa” in Turkic literature.' }
+                }
+            ];
+
+            // =========================================================================
+            // APPLICATION STATE
+            // =========================================================================
+            const state = {
+                lang: localStorage.getItem('uz_lang') || 'uz',
+                theme: localStorage.getItem('uz_theme') || 'dark',
+                favorites: JSON.parse(localStorage.getItem('uz_favorites') || '[]'),
+                placeFilter: 'all',
+                activeRegion: 'qoraqalpogiston',
+                factIndex: 0,
+                quizIndex: 0,
+                quizScore: 0,
+                quizAnswered: false
+            };
+
+            function saveState() {
+                localStorage.setItem('uz_lang', state.lang);
+                localStorage.setItem('uz_theme', state.theme);
+                localStorage.setItem('uz_favorites', JSON.stringify(state.favorites));
+            }
+
+            function t(objOrKey) {
+                if (typeof objOrKey === 'string') {
+                    return (I18N[state.lang] && I18N[state.lang][objOrKey]) || objOrKey;
+                }
+                if (objOrKey && typeof objOrKey === 'object') {
+                    return objOrKey[state.lang] || objOrKey.uz || '';
+                }
+                return '';
+            }
+
+            // =========================================================================
+            // THEME & LANGUAGE
+            // =========================================================================
+            function applyTheme() {
+                document.documentElement.setAttribute('data-theme', state.theme);
+                const icon = document.getElementById('themeIcon');
+                if (icon) {
+                    icon.className = state.theme === 'dark' ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
+                }
+            }
+
+            function applyTranslations() {
+                document.documentElement.lang = state.lang;
+                const langBtn = document.getElementById('langToggle');
+                if (langBtn) langBtn.textContent = state.lang === 'uz' ? 'EN' : 'UZ';
+
+                document.querySelectorAll('[data-i18n]').forEach((el) => {
+                    const key = el.getAttribute('data-i18n');
+                    el.textContent = t(key);
+                });
+
+                const searchInput = document.getElementById('globalSearchInput');
+                if (searchInput) {
+                    searchInput.placeholder = state.lang === 'uz'
+                        ? 'Ajdodlar, shaharlar, taomlar yoki san’atni qidiring...'
+                        : 'Search ancestors, cities, cuisine, or arts...';
+                }
+
+                renderDailyFact();
+                renderTimeline();
+                renderAncestors();
+                renderPlaces();
+                renderValues();
+                renderCuisine();
+                renderArts();
+                renderAchievements();
+                renderRegionPills();
+                renderRegionInfo();
+                renderGallery();
+                renderQuiz();
+                renderFavorites();
+                observeReveals();
+            }
+
+            // =========================================================================
+            // FAVORITES SYSTEM
+            // =========================================================================
+            function isFavorite(id) {
+                return state.favorites.some((item) => item.id === id);
+            }
+
+            function toggleFavorite(item) {
+                const exists = state.favorites.some((f) => f.id === item.id);
+                if (exists) {
+                    state.favorites = state.favorites.filter((f) => f.id !== item.id);
+                } else {
+                    state.favorites.push(item);
+                }
+                saveState();
+                updateFavBadge();
+                renderFavorites();
+                renderAncestors();
+                renderPlaces();
+                renderCuisine();
+            }
+
+            function updateFavBadge() {
+                const badge = document.getElementById('favCount');
+                if (badge) badge.textContent = String(state.favorites.length);
+            }
+
+            function renderFavorites() {
+                const list = document.getElementById('favoritesList');
+                if (!list) return;
+                if (state.favorites.length === 0) {
+                    list.innerHTML = `<p class="text-sm opacity-75 text-center py-10">${t('fav_empty')}</p>`;
+                    return;
+                }
+                list.innerHTML = state.favorites.map((item) => `
+                    <div class="p-3.5 rounded-xl bg-current/5 border border-current/10 flex items-center gap-3">
+                        <img src="${item.image}" alt="${item.title}" class="w-14 h-14 rounded-lg object-cover shrink-0" onerror="this.src='${FALLBACK_IMG}'">
+                        <div class="flex-1 min-w-0">
+                            <div class="text-[11px] uppercase tracking-wider text-amber-400 font-semibold">${item.categoryLabel}</div>
+                            <div class="font-bold text-sm truncate">${item.title}</div>
+                        </div>
+                        <button type="button" data-remove-fav="${item.id}" class="w-8 h-8 rounded-lg bg-[#CE1126]/15 text-[#CE1126] hover:bg-[#CE1126] hover:text-white flex items-center justify-center transition shrink-0" aria-label="O‘chirish">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                `).join('');
+
+                list.querySelectorAll('[data-remove-fav]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const id = btn.getAttribute('data-remove-fav');
+                        state.favorites = state.favorites.filter((f) => f.id !== id);
+                        saveState();
+                        updateFavBadge();
+                        renderFavorites();
+                        renderAncestors();
+                        renderPlaces();
+                        renderCuisine();
+                    });
+                });
+            }
+
+            // =========================================================================
+            // DETAIL MODAL
+            // =========================================================================
+            function openDetailModal(payload) {
+                const modal = document.getElementById('detailModal');
+                const body = document.getElementById('modalBody');
+                if (!modal || !body) return;
+
+                body.innerHTML = `
+                    <img src="${payload.image}" alt="${payload.title}" class="w-full h-60 sm:h-72 object-cover rounded-2xl mb-4" onerror="this.src='${FALLBACK_IMG}'">
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#0099B5]/15 text-[#0099B5] mb-2">${payload.subtitle}</span>
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold mb-3">${payload.title}</h3>
+                    <p class="text-sm sm:text-base opacity-90 leading-relaxed">${payload.desc}</p>
+                `;
+                modal.classList.add('open');
+                modal.setAttribute('aria-hidden', 'false');
+            }
+
+            function closeDetailModal() {
+                const modal = document.getElementById('detailModal');
+                if (!modal) return;
+                modal.classList.remove('open');
+                modal.setAttribute('aria-hidden', 'true');
+            }
+
+            // =========================================================================
+            // SECTION RENDERERS
+            // =========================================================================
+            function renderDailyFact() {
+                const factEl = document.getElementById('dailyFactText');
+                if (!factEl) return;
+                const list = DAILY_FACTS[state.lang] || DAILY_FACTS.uz;
+                const idx = state.factIndex % list.length;
+                factEl.textContent = list[idx];
+            }
+
+            function renderTimeline() {
+                const container = document.getElementById('timelineContainer');
+                if (!container) return;
+                container.innerHTML = TIMELINE_DATA.map((item) => `
+                    <div class="timeline-node reveal">
+                        <div class="glass-card p-5 sm:p-6">
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-400/15 text-amber-400 mb-2">${t(item.period)}</span>
+                            <h3 class="font-display text-xl font-bold mb-2">${t(item.title)}</h3>
+                            <p class="text-sm opacity-85">${t(item.desc)}</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            function renderAncestors() {
+                const grid = document.getElementById('ancestorsGrid');
+                if (!grid) return;
+
+                grid.innerHTML = ANCESTORS_DATA.map((person) => {
+                    const fav = isFavorite(person.id);
+                    const title = t(person.name);
+                    const role = t(person.role);
+                    const bio = t(person.bio);
+                    return `
+                        <article class="glass-card overflow-hidden flex flex-col reveal">
+                            <div class="relative h-56 overflow-hidden">
+                                <img src="${person.image}" alt="${title}" class="w-full h-full object-cover transition duration-500 hover:scale-105" onerror="this.src='${FALLBACK_IMG}'">
+                                <button type="button" data-fav-id="${person.id}" class="fav-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-black/55 text-white flex items-center justify-center hover:scale-105 transition" aria-label="Sevimlilarga qo‘shish">
+                                    <i class="${fav ? 'fa-solid text-[#CE1126]' : 'fa-regular text-white'} fa-heart"></i>
+                                </button>
+                            </div>
+                            <div class="p-5 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-xs font-semibold text-amber-400">${role}</span>
+                                    <h3 class="font-display text-xl font-bold mt-1 mb-2">${title}</h3>
+                                    <p class="text-sm opacity-80 line-clamp-3 mb-4">${bio}</p>
+                                </div>
+                                <button type="button" data-detail-type="ancestor" data-detail-id="${person.id}" class="detail-trigger w-full py-2.5 px-4 rounded-xl bg-current/10 hover:bg-[#0099B5] hover:text-white text-sm font-semibold transition">
+                                    ${t('details_btn')}
+                                </button>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                bindCardInteractions();
+            }
+
+            function renderPlaces() {
+                const grid = document.getElementById('placesGrid');
+                if (!grid) return;
+
+                const filtered = state.placeFilter === 'all'
+                    ? PLACES_DATA
+                    : PLACES_DATA.filter((p) => p.category === state.placeFilter);
+
+                grid.innerHTML = filtered.map((place) => {
+                    const fav = isFavorite(place.id);
+                    const title = t(place.title);
+                    const badge = t(place.badge);
+                    const desc = t(place.desc);
+                    return `
+                        <article class="glass-card overflow-hidden flex flex-col reveal">
+                            <div class="relative h-56 overflow-hidden">
+                                <img src="${place.image}" alt="${title}" class="w-full h-full object-cover transition duration-500 hover:scale-105" onerror="this.src='${FALLBACK_IMG}'">
+                                <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-black/60 text-amber-300 backdrop-blur-sm">${badge}</span>
+                                <button type="button" data-fav-id="${place.id}" class="fav-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-black/55 text-white flex items-center justify-center hover:scale-105 transition" aria-label="Sevimlilarga qo‘shish">
+                                    <i class="${fav ? 'fa-solid text-[#CE1126]' : 'fa-regular text-white'} fa-heart"></i>
+                                </button>
+                            </div>
+                            <div class="p-5 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <h3 class="font-display text-xl font-bold mb-2">${title}</h3>
+                                    <p class="text-sm opacity-80 line-clamp-3 mb-4">${desc}</p>
+                                </div>
+                                <button type="button" data-detail-type="place" data-detail-id="${place.id}" class="detail-trigger w-full py-2.5 px-4 rounded-xl bg-current/10 hover:bg-[#1EB53A] hover:text-white text-sm font-semibold transition">
+                                    ${t('details_btn')}
+                                </button>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                bindCardInteractions();
+            }
+
+            function renderValues() {
+                const grid = document.getElementById('valuesGrid');
+                if (!grid) return;
+                grid.innerHTML = VALUES_DATA.map((val) => `
+                    <div class="glass-card p-6 reveal">
+                        <div class="w-12 h-12 rounded-2xl bg-current/10 flex items-center justify-center text-xl ${val.color} mb-4">
+                            <i class="fa-solid ${val.icon}"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold mb-2">${t(val.title)}</h3>
+                        <p class="text-sm opacity-80">${t(val.desc)}</p>
+                    </div>
+                `).join('');
+            }
+
+            function renderCuisine() {
+                const grid = document.getElementById('cuisineGrid');
+                if (!grid) return;
+                grid.innerHTML = CUISINE_DATA.map((dish) => {
+                    const fav = isFavorite(dish.id);
+                    const name = t(dish.name);
+                    const tag = t(dish.tag);
+                    const desc = t(dish.desc);
+                    return `
+                        <article class="glass-card overflow-hidden flex flex-col reveal">
+                            <div class="relative h-52 overflow-hidden">
+                                <img src="${dish.image}" alt="${name}" class="w-full h-full object-cover transition duration-500 hover:scale-105" onerror="this.src='${FALLBACK_IMG}'">
+                                <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-black/60 text-emerald-300 backdrop-blur-sm">${tag}</span>
+                                <button type="button" data-fav-id="${dish.id}" class="fav-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-black/55 text-white flex items-center justify-center hover:scale-105 transition" aria-label="Sevimlilarga qo‘shish">
+                                    <i class="${fav ? 'fa-solid text-[#CE1126]' : 'fa-regular text-white'} fa-heart"></i>
+                                </button>
+                            </div>
+                            <div class="p-5 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <h3 class="font-display text-xl font-bold mb-2">${name}</h3>
+                                    <p class="text-sm opacity-80 line-clamp-3 mb-4">${desc}</p>
+                                </div>
+                                <button type="button" data-detail-type="cuisine" data-detail-id="${dish.id}" class="detail-trigger w-full py-2.5 px-4 rounded-xl bg-current/10 hover:bg-amber-500 hover:text-slate-950 text-sm font-semibold transition">
+                                    ${t('details_btn')}
+                                </button>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                bindCardInteractions();
+            }
+
+            function renderArts() {
+                const grid = document.getElementById('artsGrid');
+                if (!grid) return;
+                grid.innerHTML = ARTS_DATA.map((art) => {
+                    const title = t(art.title);
+                    const desc = t(art.desc);
+                    return `
+                        <article class="glass-card overflow-hidden reveal">
+                            <div class="h-52 overflow-hidden">
+                                <img src="${art.image}" alt="${title}" class="w-full h-full object-cover transition duration-500 hover:scale-105" onerror="this.src='${FALLBACK_IMG}'">
+                            </div>
+                            <div class="p-5">
+                                <h3 class="font-display text-xl font-bold mb-2">${title}</h3>
+                                <p class="text-sm opacity-80">${desc}</p>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+            }
+
+            function renderAchievements() {
+                const grid = document.getElementById('achievementsGrid');
+                if (!grid) return;
+                grid.innerHTML = ACHIEVEMENTS_DATA.map((ach) => `
+                    <div class="glass-card p-6 reveal">
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold ${ach.color} mb-3">${t(ach.badge)}</span>
+                        <h3 class="font-display text-xl font-bold mb-2">${t(ach.title)}</h3>
+                        <p class="text-sm opacity-85">${t(ach.desc)}</p>
+                    </div>
+                `).join('');
+            }
+
+            function bindCardInteractions() {
+                document.querySelectorAll('.fav-btn').forEach((btn) => {
+                    btn.onclick = () => {
+                        const id = btn.getAttribute('data-fav-id');
+                        const person = ANCESTORS_DATA.find((x) => x.id === id);
+                        if (person) {
+                            toggleFavorite({ id: person.id, title: t(person.name), image: person.image, categoryLabel: t(person.role) });
+                            return;
+                        }
+                        const place = PLACES_DATA.find((x) => x.id === id);
+                        if (place) {
+                            toggleFavorite({ id: place.id, title: t(place.title), image: place.image, categoryLabel: t(place.badge) });
+                            return;
+                        }
+                        const dish = CUISINE_DATA.find((x) => x.id === id);
+                        if (dish) {
+                            toggleFavorite({ id: dish.id, title: t(dish.name), image: dish.image, categoryLabel: t(dish.tag) });
+                        }
+                    };
+                });
+
+                document.querySelectorAll('.detail-trigger').forEach((btn) => {
+                    btn.onclick = () => {
+                        const type = btn.getAttribute('data-detail-type');
+                        const id = btn.getAttribute('data-detail-id');
+                        if (type === 'ancestor') {
+                            const item = ANCESTORS_DATA.find((x) => x.id === id);
+                            if (item) openDetailModal({ title: t(item.name), subtitle: t(item.role), image: item.image, desc: t(item.bio) });
+                        } else if (type === 'place') {
+                            const item = PLACES_DATA.find((x) => x.id === id);
+                            if (item) openDetailModal({ title: t(item.title), subtitle: t(item.badge), image: item.image, desc: t(item.desc) });
+                        } else if (type === 'cuisine') {
+                            const item = CUISINE_DATA.find((x) => x.id === id);
+                            if (item) openDetailModal({ title: t(item.name), subtitle: t(item.tag), image: item.image, desc: t(item.desc) });
+                        }
+                    };
+                });
+            }
+
+            // =========================================================================
+            // INTERACTIVE MAP
+            // =========================================================================
+            function selectRegion(regionKey) {
+                if (!REGIONS_DATA[regionKey]) return;
+                state.activeRegion = regionKey;
+
+                document.querySelectorAll('.region-path').forEach((path) => {
+                    path.classList.toggle('active', path.getAttribute('data-region') === regionKey);
+                });
+
+                document.querySelectorAll('.region-pill-btn').forEach((pill) => {
+                    const isActive = pill.getAttribute('data-region-pill') === regionKey;
+                    pill.className = isActive
+                        ? 'region-pill-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#0099B5] text-white transition cursor-pointer'
+                        : 'region-pill-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-current/10 hover:bg-current/20 transition cursor-pointer';
+                });
+
+                renderRegionInfo();
+            }
+
+            function renderRegionPills() {
+                const container = document.getElementById('regionPills');
+                if (!container) return;
+                container.innerHTML = Object.keys(REGIONS_DATA).map((key) => {
+                    const isActive = state.activeRegion === key;
+                    return `<button type="button" data-region-pill="${key}" class="region-pill-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${isActive ? 'bg-[#0099B5] text-white' : 'bg-current/10 hover:bg-current/20'}">${t(REGIONS_DATA[key].name).split(' ')[0]}</button>`;
+                }).join('');
+
+                container.querySelectorAll('[data-region-pill]').forEach((btn) => {
+                    btn.addEventListener('click', () => selectRegion(btn.getAttribute('data-region-pill')));
+                });
+            }
+
+            function renderRegionInfo() {
+                const info = REGIONS_DATA[state.activeRegion] || REGIONS_DATA.qoraqalpogiston;
+                document.getElementById('regBadge').textContent = t(info.badge);
+                document.getElementById('regName').textContent = t(info.name);
+                document.getElementById('regDesc').textContent = t(info.desc);
+                document.getElementById('regCenter').textContent = t(info.center);
+                document.getElementById('regArea').textContent = info.area;
+                document.getElementById('regFamous').textContent = t(info.famous);
+            }
+
+            // =========================================================================
+            // GALLERY & LIGHTBOX
+            // =========================================================================
+            function renderGallery() {
+                const grid = document.getElementById('galleryGrid');
+                if (!grid) return;
+
+                grid.innerHTML = GALLERY_DATA.map((item, idx) => {
+                    const cap = t(item.caption);
+                    return `
+                        <figure class="glass-card overflow-hidden group cursor-pointer reveal" data-gallery-idx="${idx}">
+                            <div class="relative h-60 overflow-hidden">
+                                <img src="${item.src}" alt="${cap}" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" onerror="this.src='${FALLBACK_IMG}'">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end p-4">
+                                    <figcaption class="text-white text-sm font-semibold">${cap}</figcaption>
+                                </div>
+                            </div>
+                        </figure>
+                    `;
+                }).join('');
+
+                grid.querySelectorAll('[data-gallery-idx]').forEach((el) => {
+                    el.addEventListener('click', () => {
+                        const index = Number(el.getAttribute('data-gallery-idx'));
+                        const entry = GALLERY_DATA[index];
+                        if (!entry) return;
+                        const lb = document.getElementById('lightbox');
+                        const img = document.getElementById('lightboxImg');
+                        const cap = document.getElementById('lightboxCaption');
+                        img.src = entry.src;
+                        img.alt = t(entry.caption);
+                        cap.textContent = t(entry.caption);
+                        lb.classList.add('open');
+                        lb.setAttribute('aria-hidden', 'false');
+                    });
+                });
+            }
+
+            // =========================================================================
+            // INTERACTIVE QUIZ
+            // =========================================================================
+            function renderQuiz() {
+                const qEl = document.getElementById('quizQuestion');
+                const optEl = document.getElementById('quizOptions');
+                const counterEl = document.getElementById('quizCounter');
+                const scoreEl = document.getElementById('quizScoreBadge');
+                const feedbackEl = document.getElementById('quizFeedback');
+                const nextBtn = document.getElementById('nextQuizBtn');
+                const progressEl = document.getElementById('quizProgress');
+                if (!qEl || !optEl) return;
+
+                const total = QUIZ_DATA.length;
+                if (state.quizIndex >= total) {
+                    const pct = ((state.quizIndex + 1) / total) * 100;
+                    if (progressEl) progressEl.style.width = `${pct}%`;
+                    counterEl.textContent = state.lang === 'uz' ? 'Yakunlandi' : 'Completed';
+                    scoreEl.textContent = `${state.lang === 'uz' ? 'Ball' : 'Score'}: ${state.quizScore} / ${total}`;
+                    qEl.textContent = state.lang === 'uz'
+                        ? `Siz ${total} ta savoldan ${state.quizScore} tasiga to‘g‘ri javob berdingiz!`
+                        : `You answered ${state.quizScore} out of ${total} questions correctly!`;
+                    optEl.innerHTML = '';
+                    feedbackEl.textContent = state.lang === 'uz'
+                        ? 'Qayta sinab ko‘rish uchun pastdagi tugmani bosing.'
+                        : 'Click below to play again.';
+                    nextBtn.textContent = state.lang === 'uz' ? 'Qayta boshlash' : 'Restart Quiz';
+                    nextBtn.classList.remove('hidden');
+                    return;
+                }
+
+                const current = QUIZ_DATA[state.quizIndex];
+                state.quizAnswered = false;
+                if (progressEl) progressEl.style.width = `${((state.quizIndex + 1) / total) * 100}%`;
+                counterEl.textContent = `${state.lang === 'uz' ? 'Savol' : 'Question'} ${state.quizIndex + 1} / ${total}`;
+                scoreEl.textContent = `${state.lang === 'uz' ? 'Ball' : 'Score'}: ${state.quizScore}`;
+                qEl.textContent = t(current.q);
+                feedbackEl.textContent = '';
+                nextBtn.textContent = t('btn_next');
+                nextBtn.classList.add('hidden');
+
+                const choices = current.options[state.lang] || current.options.uz;
+                optEl.innerHTML = choices.map((choice, idx) => `
+                    <button type="button" data-opt-idx="${idx}" class="quiz-choice p-3.5 rounded-xl text-left text-sm font-semibold bg-current/5 border border-current/15 hover:border-[#0099B5] transition cursor-pointer">
+                        ${choice}
+                    </button>
+                `).join('');
+
+                optEl.querySelectorAll('.quiz-choice').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        if (state.quizAnswered) return;
+                        state.quizAnswered = true;
+                        const picked = Number(btn.getAttribute('data-opt-idx'));
+                        const isRight = picked === current.correct;
+
+                        if (isRight) {
+                            state.quizScore += 1;
+                            scoreEl.textContent = `${state.lang === 'uz' ? 'Ball' : 'Score'}: ${state.quizScore}`;
+                            btn.classList.add('bg-[#1EB53A]/20', 'border-[#1EB53A]', 'text-[#1EB53A]');
+                            feedbackEl.className = 'text-sm font-semibold text-[#1EB53A]';
+                            feedbackEl.textContent = `${state.lang === 'uz' ? 'To‘g‘ri!' : 'Correct!'} ${t(current.explain)}`;
+                        } else {
+                            btn.classList.add('bg-[#CE1126]/20', 'border-[#CE1126]', 'text-[#CE1126]');
+                            const rightBtn = optEl.querySelector(`[data-opt-idx="${current.correct}"]`);
+                            if (rightBtn) rightBtn.classList.add('bg-[#1EB53A]/20', 'border-[#1EB53A]');
+                            feedbackEl.className = 'text-sm font-semibold text-[#CE1126]';
+                            feedbackEl.textContent = `${state.lang === 'uz' ? 'Noto‘g‘ri.' : 'Not quite.'} ${t(current.explain)}`;
+                        }
+
+                        nextBtn.classList.remove('hidden');
+                    });
+                });
+            }
+
+            // =========================================================================
+            // LIVE SEARCH
+            // =========================================================================
+            function runSearch(queryText) {
+                const resultsBox = document.getElementById('searchResults');
+                if (!resultsBox) return;
+                const q = queryText.trim().toLowerCase();
+
+                if (q.length < 2) {
+                    resultsBox.innerHTML = `<p class="text-sm opacity-75 text-center py-6">${t('search_hint')}</p>`;
+                    return;
+                }
+
+                const pool = [];
+                ANCESTORS_DATA.forEach((a) => pool.push({ title: t(a.name), sub: t(a.role), desc: t(a.bio), image: a.image, href: '#ancestors' }));
+                PLACES_DATA.forEach((p) => pool.push({ title: t(p.title), sub: t(p.badge), desc: t(p.desc), image: p.image, href: '#places' }));
+                CUISINE_DATA.forEach((c) => pool.push({ title: t(c.name), sub: t(c.tag), desc: t(c.desc), image: c.image, href: '#cuisine' }));
+                ARTS_DATA.forEach((ar) => pool.push({ title: t(ar.title), sub: t('nav_arts'), desc: t(ar.desc), image: ar.image, href: '#arts' }));
+
+                const matches = pool.filter((item) =>
+                    item.title.toLowerCase().includes(q) ||
+                    item.sub.toLowerCase().includes(q) ||
+                    item.desc.toLowerCase().includes(q)
+                );
+
+                if (matches.length === 0) {
+                    resultsBox.innerHTML = `<p class="text-sm opacity-75 text-center py-6">${state.lang === 'uz' ? 'Mos natija topilmadi.' : 'No matching results found.'}</p>`;
+                    return;
+                }
+
+                resultsBox.innerHTML = matches.map((m) => `
+                    <a href="${m.href}" class="search-result-link flex items-center gap-3 p-3 rounded-xl bg-current/5 hover:bg-current/10 transition">
+                        <img src="${m.image}" alt="${m.title}" class="w-12 h-12 rounded-lg object-cover shrink-0" onerror="this.src='${FALLBACK_IMG}'">
+                        <div class="min-w-0 flex-1">
+                            <div class="font-bold text-sm truncate">${m.title}</div>
+                            <div class="text-xs text-amber-400">${m.sub}</div>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60"></i>
+                    </a>
+                `).join('');
+
+                resultsBox.querySelectorAll('.search-result-link').forEach((link) => {
+                    link.addEventListener('click', () => closeSearchOverlay());
+                });
+            }
+
+            function openSearchOverlay() {
+                const overlay = document.getElementById('searchOverlay');
+                const input = document.getElementById('globalSearchInput');
+                if (!overlay) return;
+                overlay.classList.add('open');
+                overlay.setAttribute('aria-hidden', 'false');
+                if (input) setTimeout(() => input.focus(), 60);
+            }
+
+            function closeSearchOverlay() {
+                const overlay = document.getElementById('searchOverlay');
+                if (!overlay) return;
+                overlay.classList.remove('open');
+                overlay.setAttribute('aria-hidden', 'true');
+            }
+
+            // =========================================================================
+            // SCROLL REVEAL, PARALLAX & BACK TO TOP
+            // =========================================================================
+            let revealObserver = null;
+
+            function observeReveals() {
+                if (revealObserver) revealObserver.disconnect();
+                revealObserver = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+
+                document.querySelectorAll('.reveal').forEach((el) => {
+                    revealObserver.observe(el);
+                });
+            }
+
+            function initScrollEffects() {
+                const heroBg = document.getElementById('heroBg');
+                const backToTop = document.getElementById('backToTop');
+
+                window.addEventListener('scroll', () => {
+                    const y = window.scrollY || window.pageYOffset;
+                    if (heroBg && y < window.innerHeight * 1.2) {
+                        heroBg.style.transform = `translate3d(0, ${y * 0.16}px, 0) scale(1.06)`;
+                    }
+                    if (backToTop) {
+                        backToTop.classList.toggle('show', y > 420);
+                    }
+                }, { passive: true });
+
+                if (backToTop) {
+                    backToTop.addEventListener('click', () => {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                }
+            }
+
+            // =========================================================================
+            // EVENT LISTENERS & INITIALIZATION
+            // =========================================================================
+            function bindGlobalEvents() {
+                document.getElementById('themeToggle')?.addEventListener('click', () => {
+                    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+                    saveState();
+                    applyTheme();
+                });
+
+                document.getElementById('langToggle')?.addEventListener('click', () => {
+                    state.lang = state.lang === 'uz' ? 'en' : 'uz';
+                    saveState();
+                    applyTranslations();
+                });
+
+                const hamburgerBtn = document.getElementById('hamburgerBtn');
+                const mobileMenu = document.getElementById('mobileMenu');
+                const hamburgerIcon = document.getElementById('hamburgerIcon');
+                hamburgerBtn?.addEventListener('click', () => {
+                    const isOpen = !mobileMenu.classList.contains('hidden');
+                    mobileMenu.classList.toggle('hidden', isOpen);
+                    hamburgerBtn.setAttribute('aria-expanded', String(!isOpen));
+                    if (hamburgerIcon) {
+                        hamburgerIcon.className = !isOpen ? 'fa-solid fa-xmark text-base' : 'fa-solid fa-bars text-base';
+                    }
+                });
+
+                document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+                    link.addEventListener('click', () => {
+                        mobileMenu?.classList.add('hidden');
+                        hamburgerBtn?.setAttribute('aria-expanded', 'false');
+                        if (hamburgerIcon) hamburgerIcon.className = 'fa-solid fa-bars text-base';
+                    });
+                });
+
+                document.getElementById('searchToggle')?.addEventListener('click', openSearchOverlay);
+                document.getElementById('closeSearch')?.addEventListener('click', closeSearchOverlay);
+                document.getElementById('globalSearchInput')?.addEventListener('input', (e) => runSearch(e.target.value));
+
+                const favDrawer = document.getElementById('favoritesDrawer');
+                document.getElementById('favoritesToggle')?.addEventListener('click', () => {
+                    favDrawer?.classList.add('open');
+                    favDrawer?.setAttribute('aria-hidden', 'false');
+                });
+                document.getElementById('closeFavorites')?.addEventListener('click', () => {
+                    favDrawer?.classList.remove('open');
+                    favDrawer?.setAttribute('aria-hidden', 'true');
+                });
+
+                document.getElementById('nextFactBtn')?.addEventListener('click', () => {
+                    state.factIndex += 1;
+                    renderDailyFact();
+                });
+
+                document.querySelectorAll('.place-filter-btn').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        state.placeFilter = btn.getAttribute('data-filter') || 'all';
+                        document.querySelectorAll('.place-filter-btn').forEach((b) => {
+                            const active = b === btn;
+                            b.className = active
+                                ? 'place-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-[#0099B5] to-[#1EB53A] text-white shadow'
+                                : 'place-filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass-card hover:border-amber-400';
+                        });
+                        renderPlaces();
+                        observeReveals();
+                    });
+                });
+
+                document.querySelectorAll('.region-path').forEach((path) => {
+                    path.addEventListener('click', () => {
+                        const key = path.getAttribute('data-region');
+                        if (key) selectRegion(key);
+                    });
+                });
+
+                document.getElementById('nextQuizBtn')?.addEventListener('click', () => {
+                    if (state.quizIndex >= QUIZ_DATA.length) {
+                        state.quizIndex = 0;
+                        state.quizScore = 0;
+                    } else {
+                        state.quizIndex += 1;
+                    }
+                    renderQuiz();
+                });
+
+                document.getElementById('closeModal')?.addEventListener('click', closeDetailModal);
+                document.getElementById('detailModal')?.addEventListener('click', (e) => {
+                    if (e.target.id === 'detailModal') closeDetailModal();
+                });
+
+                document.getElementById('closeLightbox')?.addEventListener('click', () => {
+                    const lb = document.getElementById('lightbox');
+                    lb?.classList.remove('open');
+                    lb?.setAttribute('aria-hidden', 'true');
+                });
+                document.getElementById('lightbox')?.addEventListener('click', (e) => {
+                    if (e.target.id === 'lightbox') {
+                        e.currentTarget.classList.remove('open');
+                        e.currentTarget.setAttribute('aria-hidden', 'true');
+                    }
+                });
+
+                document.getElementById('searchOverlay')?.addEventListener('click', (e) => {
+                    if (e.target.id === 'searchOverlay') closeSearchOverlay();
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        closeSearchOverlay();
+                        closeDetailModal();
+                        favDrawer?.classList.remove('open');
+                        document.getElementById('lightbox')?.classList.remove('open');
+                    }
+                });
+
+                const contactForm = document.getElementById('contactForm');
+                contactForm?.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById('userName')?.value.trim() || '';
+                    const email = document.getElementById('userEmail')?.value.trim() || '';
+                    const msg = document.getElementById('userMessage')?.value.trim() || '';
+                    const statusEl = document.getElementById('formStatus');
+                    if (!statusEl) return;
+
+                    if (!name || !email || !email.includes('@') || !msg) {
+                        statusEl.className = 'text-sm font-semibold text-[#CE1126] pt-1';
+                        statusEl.textContent = state.lang === 'uz'
+                            ? 'Iltimos, ismingiz, to‘g‘ri elektron pochta va xabaringizni kiriting.'
+                            : 'Please enter your name, a valid email address, and your message.';
+                        return;
+                    }
+
+                    statusEl.className = 'text-sm font-semibold text-[#1EB53A] pt-1';
+                    statusEl.textContent = state.lang === 'uz'
+                        ? `Rahmat, ${name}! Xabaringiz muvaffaqiyatli qabul qilindi.`
+                        : `Thank you, ${name}! Your message has been received.`;
+                    contactForm.reset();
+                });
+            }
+
+            window.addEventListener('load', () => {
+                applyTheme();
+                updateFavBadge();
+                applyTranslations();
+                bindGlobalEvents();
+                initScrollEffects();
+
+                setTimeout(() => {
+                    const preloader = document.getElementById('preloader');
+                    preloader?.classList.add('hidden');
+                }, 700);
+            });
+        })();
+    </script>
+</body>
+</html>
